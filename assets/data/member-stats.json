@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T14:12:48+00:00",
-  "member_count": 588,
+  "generated_at": "2026-11-29T14:16:26+00:00",
+  "member_count": 591,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -14,11 +14,11 @@
       "bars": [
         {
           "label": "Male",
-          "count": 289
+          "count": 290
         },
         {
           "label": "Female",
-          "count": 291
+          "count": 293
         },
         {
           "label": "Prefer not to say",
@@ -33,11 +33,11 @@
       "bars": [
         {
           "label": "ITC member",
-          "count": 240
+          "count": 241
         },
         {
           "label": "Non-ITC member",
-          "count": 348
+          "count": 350
         }
       ]
     },
@@ -48,11 +48,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 391
+          "count": 393
         },
         {
           "label": "Standard member",
-          "count": 197
+          "count": 198
         }
       ]
     }
