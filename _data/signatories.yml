@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-11-28"
+generated: "2026-11-29"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 205
-public_count: 164
+total: 207
+public_count: 165
 
 people:
   - name: "Enes Abanoz"
@@ -234,6 +234,8 @@ people:
     affiliation: "University of Bergen"
   - name: "Blake Phillips"
     affiliation: "Mental Health Brand Founder"
+  - name: "Mehmet Melih PINARBASI"
+    affiliation: "Hacettepe University"
   - name: "Daghan Piskin"
     affiliation: "Exercise Science & Neuroscience, Paderborn University"
   - name: "Christina Plomariti"
