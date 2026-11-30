@@ -1,7 +1,7 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 591,
-  "site_count": 337,
+  "member_count": 594,
+  "site_count": 338,
   "country_count": 58,
   "countries": [
     {
@@ -217,7 +217,7 @@
     {
       "name": "Poland",
       "site_count": 7,
-      "member_count": 13
+      "member_count": 14
     },
     {
       "name": "Portugal",
@@ -251,8 +251,8 @@
     },
     {
       "name": "Slovenia",
-      "site_count": 1,
-      "member_count": 1
+      "site_count": 2,
+      "member_count": 2
     },
     {
       "name": "South Africa",
@@ -5464,6 +5464,17 @@
       "location_confidence": "geocoded",
       "members": [
         {
+          "name": "Milena Żochowska-Sobaniec",
+          "affiliation": "Medical University of Bialystok",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "milzochowska [at] gmail [dot] com",
+          "homepage": "www.umb.edu.pl; www.neuromaster.pl",
+          "orcid": ""
+        },
+        {
           "name": "Piotr Sobaniec",
           "affiliation": "Medical University of Bialystok",
           "working_groups": [
@@ -5475,7 +5486,7 @@
           "orcid": "0000-0003-3345-9654"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
         "WG1",
         "WG2"
@@ -11586,6 +11597,35 @@
     },
     {
       "id": "site-323",
+      "institution": "Univerza Alma Mater Europaea",
+      "city": "",
+      "country": "Slovenia",
+      "latitude": 46.5601809,
+      "longitude": 15.6451354,
+      "location_confidence": "geocoded",
+      "members": [
+        {
+          "name": "Slobodan Separovic",
+          "affiliation": "Univerza Alma Mater Europaea",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "slobodan.separovic [at] almamater [dot] si",
+          "homepage": "https://www.linkedin.com/in/slobodan-separovic/",
+          "orcid": "0009-0006-7684-2839"
+        }
+      ],
+      "member_count": 1,
+      "working_groups": [
+        "WG1",
+        "WG2",
+        "WG3"
+      ]
+    },
+    {
+      "id": "site-324",
       "institution": "Utrecht University",
       "city": "Utrecht",
       "country": "Netherlands",
@@ -11625,7 +11665,7 @@
       ]
     },
     {
-      "id": "site-324",
+      "id": "site-325",
       "institution": "Vilnius University",
       "city": "Vilnius",
       "country": "Lithuania",
@@ -11676,7 +11716,7 @@
       ]
     },
     {
-      "id": "site-325",
+      "id": "site-326",
       "institution": "Vrije Universiteit Amsterdam",
       "city": "Amsterdam",
       "country": "Netherlands",
@@ -11705,7 +11745,7 @@
       ]
     },
     {
-      "id": "site-326",
+      "id": "site-327",
       "institution": "Vrije Universiteit Brussel",
       "city": "Brussels",
       "country": "Belgium",
@@ -11755,7 +11795,7 @@
       ]
     },
     {
-      "id": "site-327",
+      "id": "site-328",
       "institution": "Washington University in St. Louis School Of Medicine",
       "city": "",
       "country": "United States",
@@ -11794,7 +11834,7 @@
       ]
     },
     {
-      "id": "site-328",
+      "id": "site-329",
       "institution": "Waterford Institute of Technology",
       "city": "Waterford",
       "country": "Ireland",
@@ -11819,7 +11859,7 @@
       ]
     },
     {
-      "id": "site-329",
+      "id": "site-330",
       "institution": "Xiberlinc Inc.",
       "city": "Tokyo",
       "country": "Japan",
@@ -11860,7 +11900,7 @@
       ]
     },
     {
-      "id": "site-330",
+      "id": "site-331",
       "institution": "Yenepoya (deemed to be University) Mangalore",
       "city": "",
       "country": "India",
@@ -11887,7 +11927,7 @@
       ]
     },
     {
-      "id": "site-331",
+      "id": "site-332",
       "institution": "Yozgat Bozok University",
       "city": "",
       "country": "Türkiye",
@@ -11927,7 +11967,7 @@
       ]
     },
     {
-      "id": "site-332",
+      "id": "site-333",
       "institution": "Yıldız Technical University",
       "city": "Istanbul",
       "country": "Türkiye",
@@ -11990,7 +12030,7 @@
       ]
     },
     {
-      "id": "site-333",
+      "id": "site-334",
       "institution": "Zhejiang University",
       "city": "",
       "country": "China",
@@ -12015,7 +12055,7 @@
       ]
     },
     {
-      "id": "site-334",
+      "id": "site-335",
       "institution": "Zurich University of Applied Sciences",
       "city": "Winterthur",
       "country": "Switzerland",
@@ -12042,7 +12082,7 @@
       ]
     },
     {
-      "id": "site-335",
+      "id": "site-336",
       "institution": "Çanakkale Onsekiz Mart University",
       "city": "Çanakkale",
       "country": "Türkiye",
@@ -12081,7 +12121,7 @@
       ]
     },
     {
-      "id": "site-336",
+      "id": "site-337",
       "institution": "École Polytechnique Fédérale de Lausanne",
       "city": "Lausanne",
       "country": "Switzerland",
@@ -12108,7 +12148,7 @@
       ]
     },
     {
-      "id": "site-337",
+      "id": "site-338",
       "institution": "Üsküdar University",
       "city": "Istanbul",
       "country": "Türkiye",

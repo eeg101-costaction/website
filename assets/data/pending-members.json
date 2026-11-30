@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T14:17:08+00:00",
+  "generated_at": "2026-11-30T16:56:35+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 14,
+  "pending_count": 15,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -172,6 +172,18 @@
       "email": "sara.zago [at] hsancamillo [dot] it",
       "homepage": "",
       "orcid": "0000-0002-7831-3387"
+    },
+    {
+      "name": "Amina Radoncic",
+      "affiliation": "VISOKOSKOLSKA USTANOVA INTERNACIONALNI BURC UNIVERZITET - International Burch University",
+      "country": "Bosnia and Herzegovina",
+      "working_groups": [
+        "WG1",
+        "WG2"
+      ],
+      "email": "amina.radoncic [at] stu [dot] ibu [dot] edu [dot] ba",
+      "homepage": "https://www.researchgate.net/profile/Amina-Radoncic?ev=hdr_xprf&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoiaG9tZSIsInBvc2l0aW9uIjoiZ2xvYmFsSGVhZGVyIn19",
+      "orcid": ""
     }
   ]
 }
