@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-11-29"
+generated: "2026-11-30"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 207
-public_count: 165
+total: 208
+public_count: 166
 
 people:
   - name: "Enes Abanoz"
@@ -280,6 +280,8 @@ people:
     affiliation: "Cognitive Neuroscience Department, Research and Development Institute \"Life Activities Advancement Institute\", Belgrade, Serbia"
   - name: "Sredha S Sunil"
     affiliation: "BITS Pilani K K Birla Goa Campus"
+  - name: "Peter Szigeti"
+    affiliation: "Óbudai Egyetem (AIAMDI) Phd candidate, Sapientia Hungarian University of Transylvania"
   - name: "havva nur taş"
     affiliation: "Bartın University"
   - name: "Sema Nur Albayrak Taştemir"
