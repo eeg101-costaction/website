@@ -231,6 +231,10 @@ async function renderDetail(id) {
       <div class="pick">${data.reviewers.map(r => { const x = a.assigned.filter(y => y.email === r.email)[0]; return `<label><input type="checkbox" name="pick" value="${esc(r.email)}"${x ? ' checked' : ''}> ${esc(r.name || r.email)}${r.chair ? ' (chair)' : ''}${x ? ` <span class="who ${x.status}" style="display:inline">${x.status === 'scored' ? 'scored' : x.status === 'conflict' ? 'conflict' : 'to score'}</span>` : ''}</label>`; }).join('<br>')}</div>
       <label style="font-size:13px"><input type="checkbox" name="notify" checked> Email newly assigned reviewers</label><br>
       <button class="btn secondary" type="submit">Save reviewers</button> <span id="asaved" class="msg"></span></form>` : '';
+  const remove = me.chair ? `<form id="delapp" class="decide"><b>Delete this application</b>
+      <p class="note">For test or spam applications only. This removes it completely: its record, its reviews and its files (the Drive folder goes to the bin). Real applications that are not going ahead should get the decision <b>Withdrawn</b> instead.</p>
+      <label>Type <b>${esc(a.id)}</b> to confirm<input class="cell" name="confirm" autocomplete="off" style="width:100%"></label>
+      <button class="btn secondary" type="submit">Delete application</button> <span id="delmsg" class="msg"></span></form>` : '';
   main.innerHTML = `<p class="noprint"><button type="button" class="btn secondary" id="back">← All applications</button></p>
   <div class="layout"><div>
     <div class="panel" style="margin-bottom:14px"><h2>${esc(a.id)} · ${esc(a.title)}</h2>
@@ -242,6 +246,7 @@ async function renderDetail(id) {
     ${reviewForm}
     ${decide}
     ${assign}
+    ${remove}
     ${a.others.length ? `<div class="other"><b>Other reviews</b>${a.others.map(o => `<p>${esc(o.reviewer)}: ${o.conflict ? 'conflict declared' : `mean ${o.mean == null ? '—' : o.mean.toFixed(2)} (${o.scores.join(' / ')}), ${esc(o.recommendation)}`}${o.comments ? `<br><span class="note">${esc(o.comments)}</span>` : ''}</p>`).join('')}</div>` : ''}
   </div></div>`;
   main.querySelector('#back').addEventListener('click', () => show('list'));
@@ -291,6 +296,18 @@ async function renderDetail(id) {
       catch (err) { out.className = 'msg err'; out.textContent = (err && err.message) || 'Could not send.'; }
     });
   }
+  const delapp = main.querySelector('#delapp');
+  if (delapp) delapp.addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = main.querySelector('#delmsg');
+    if (delapp.confirm.value.trim() !== a.id) { out.className = 'msg err'; out.textContent = `Type ${a.id} exactly to confirm.`; return; }
+    if (!confirm(`Delete ${a.id} completely? This cannot be undone from the portal.`)) return;
+    try {
+      out.className = 'msg'; out.textContent = 'Deleting…';
+      data = await call('deleteApplication', a.id, delapp.confirm.value.trim());
+      show('list');
+    } catch (err) { out.className = 'msg err'; out.textContent = (err && err.message) || 'Could not delete.'; }
+  });
   const dec = main.querySelector('#dec');
   if (dec) dec.addEventListener('submit', async e => {
     e.preventDefault();
@@ -508,6 +525,7 @@ function callEditor(st) {
     ${c.documents.map((d, i) => `<div class="form-grid" style="margin-top:6px"><label>Document<input data-d="${i}" data-k="label" value="${esc(d.label)}"></label><label style="align-self:center"><input type="checkbox" data-d="${i}" data-k="required"${d.required ? ' checked' : ''}> Required <button type="button" class="linkbtn" data-ddel="${i}">Remove</button></label></div>`).join('')}
     <p><button type="button" class="btn secondary" id="addD">+ Add a document</button></p></div>
   <p><button class="btn" type="submit">Save call</button> <button type="button" class="btn secondary" id="cancelCall">Cancel</button>${c.id && !c.applications ? ' <button type="button" class="linkbtn" id="deleteCall">Delete this call</button>' : ''}</p>
+  ${c.id && c.applications ? `<p class="note">This call has ${c.applications} application${c.applications === 1 ? '' : 's'}, so it can be closed but not deleted. If ${c.applications === 1 ? 'it is a test' : 'they are tests'}, delete ${c.applications === 1 ? 'it' : 'each one'} first (open it from Applications, then <b>Delete this application</b> at the bottom); the call can then be deleted.</p>` : ''}
   </form></div>`;
 }
 

@@ -63,6 +63,11 @@ In addition:
   one grant period;
 - the costed budget may not exceed the maximum, and every line needs a
   description. There are no salary or employment-cost categories;
+- accommodation and subsistence are one line, capped at the COST daily
+  allowance for the host or conference country times the days of the activity
+  (rates in `DAILY_ALLOWANCE` in `Code.gs`, from COST's table at
+  www.cost.eu/daily_allowance: update them when COST publishes a new one). The
+  form fills the amount in; applicants can ask for less;
 - a written justification of costs is required;
 - uploads must be PDFs of at most 5 MB;
 - every scheme asks for the applicant's contribution to EEG101 to date,
@@ -329,7 +334,12 @@ The first call, the main one, is made during setup.
    grantee's report is approved; there are no advance payments.
 
 A call with applications keeps its ID prefix and cannot be deleted, only
-closed. **For all calls**, at the bottom of the Calls page, sets the money
+closed. Test or spam applications can be removed completely by a chair: open
+the application and use **Delete this application** at the bottom (type its ID
+to confirm). That deletes its row and reviews and moves its Drive folder to the
+bin; once a call has no applications left, it can be deleted. Real
+applications that are not going ahead get the decision *Withdrawn* instead,
+which keeps the record but leaves them out of the Reports. **For all calls**, at the bottom of the Calls page, sets the money
 available per scheme.
 
 ## Spam protection

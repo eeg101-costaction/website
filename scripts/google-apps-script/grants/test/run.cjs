@@ -66,7 +66,7 @@ function stsm(g, overrides) {
     working_groups: ['Curation and Harmonisation', 'WG2 Curation and Harmonisation'], start_date: '2027-03-01', end_date: '2027-03-14',
     host_name: 'Prof Host', host_email: 'host@leeds.ac.uk', host_institution: 'University of Leeds', host_country: 'United Kingdom', host_member: 'Yes',
     title: 'Harmonising resting-state EEG', summary: 'A short summary.', contribution: 'WG2 meetings.', workplan: 'Plan.', outcomes: 'Outcomes.', relevance: 'Relevant.', benefit: 'Benefit.',
-    budget: [{ category: 'Travel', description: 'Flights', amount: '450' }, { category: 'Accommodation', description: '13 nights', amount: 1300 }],
+    budget: [{ category: 'Travel', description: 'Flights', amount: '450' }, { category: 'Accommodation and subsistence (COST daily allowance)', description: '14 days', amount: 1300 }],
     justification: 'Quotes from airline and university housing.',
     documents: { cv: cv, host_letter: letter },
     confirm_accurate: true, confirm_rules: true, confirm_privacy: true, signature: 'Ada Lovelace'
@@ -687,6 +687,55 @@ test('decision emails: previewed and sent by chairs, recorded, with the right te
   vm.runInContext('MailApp.getRemainingDailyQuota = () => 1;', g);
   out = g.sendDecisionEmails(chair, [{ id: a }]);
   assert.match(out.notice, /0 decision emails sent[\s\S]*allowance for today/);
+});
+
+test('accommodation and subsistence follow the COST daily allowance; the CV has no page limit', () => {
+  const g = ready();
+  const DA = 'Accommodation and subsistence (COST daily allowance)';
+  const cfg = g.applyConfig('');
+  assert.strictEqual(cfg.dailyAllowance.rates['United Kingdom'], 248);
+  assert.strictEqual(cfg.dailyAllowance.rates['Czechia'], 208);
+  assert.ok(cfg.schemes.stsm.budget.indexOf(DA) >= 0 && cfg.schemes.stsm.budget.indexOf('Accommodation') < 0);
+  assert.strictEqual(cfg.schemes.stsm.documents[0].label, 'Your CV');
+  // 14 days in the UK at €248 a day: €3,472 at most.
+  throwsLike(() => g.submitApplication(stsm(g, { budget: [{ category: DA, description: 'x', amount: 3473 }] })), /at most €3472 \(14 days × €248, the COST daily allowance for United Kingdom\)/);
+  throwsLike(() => g.submitApplication(stsm(g, { budget: [{ category: DA, description: 'x', amount: 100 }, { category: DA, description: 'y', amount: 100 }] })), /one budget line/);
+  const ok = g.submitApplication(stsm(g, { budget: [{ category: DA, description: '14 days', amount: 3472 }] }));
+  assert.ok(ok.id);
+  // A country COST lists no rate for uses "any other country".
+  g.state.cache = {};
+  throwsLike(() => g.submitApplication(stsm(g, { email: 'b@x.org', host_country: 'Japan', budget: [{ category: DA, description: 'x', amount: 4000 }] })), /14 days × €248/);
+  // Online conference attendance has no daily allowance at all.
+  assert.ok(g.applyConfig('').schemes);
+});
+
+test('chairs can delete a test application, its reviews and folder; then its call; withdrawn ones leave the reports', () => {
+  const g = ready();
+  const a = g.submitApplication(stsm(g)).id;
+  g.state.cache = {};
+  const b = g.submitApplication(stsm(g, { email: 'other@x.org' })).id;
+  const keys = reviewers(g, [['chair@example.org', 'Chair', 'chair'], ['rev@example.org', 'Rev', 'reviewer']]);
+  const chair = keys['chair@example.org'], rev = keys['rev@example.org'];
+  g.assignReviewers(chair, { ids: [a], add: ['rev@example.org'], remove: [], notify: false });
+  g.saveReview(rev, { id: a, conflict: false, scores: [4, 4, 4, 4, 4], recommendation: 'Fund', comments: 'ok' });
+  g.saveDecisions(chair, [{ id: a, decision: 'Funded' }, { id: b, decision: 'Withdrawn' }]);
+  // Reports leave the withdrawn one out.
+  const rep = g.getReport(chair);
+  assert.strictEqual(rep.totals.submitted, 1);
+  // Only chairs, and only with the ID typed.
+  throwsLike(() => g.deleteApplication(rev, a, a), /chair/i);
+  throwsLike(() => g.deleteApplication(chair, a, 'nope'), /Type .* exactly/);
+  const callId = String(g.rowsAsObjects(g.tab('Applications'))[0]['Call']);
+  throwsLike(() => g.deleteCall(chair, callId), /delete each application first/);
+  const folderUrl = String(g.rowsAsObjects(g.tab('Applications')).filter(r => r['ID'] === a)[0]['Drive folder']);
+  const list = g.deleteApplication(chair, a, a);
+  assert.ok(!list.applications.some(x => x.id === a));
+  assert.strictEqual(g.rowsAsObjects(g.tab('Reviews')).filter(r => r['Application ID'] === a).length, 0);
+  assert.strictEqual(g.state.folders[folderUrl.split('/').pop()].trashed, true);
+  assert.strictEqual(g.listFunded(chair).grants.length, 0);
+  g.deleteApplication(chair, b, b);
+  g.deleteCall(chair, callId);
+  assert.ok(!g.readCalls().some(c => c.id === callId));
 });
 
 test('the application page is built with its settings and can be framed', () => {

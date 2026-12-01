@@ -15,7 +15,7 @@ EEG101 offers several COST grant schemes to support research collaboration, trai
 
 🔹 For **Virtual Mobility applications** involving collaboration with a third party, the **named academic or professional lead at the collaborating organisation must also be a member of EEG101**. Applicants should ensure that any third-party collaborator has joined the Action before submitting their application.
 
-🔹 Applications must also include a **clear justification of the requested expenses**, including estimated travel, accommodation and subsistence costs where relevant, so that the Grant Reviewers can assess whether the proposed budget is reasonable and eligible.
+🔹 Applications must also include a **clear justification of the requested expenses**, including estimated travel costs where relevant (accommodation and subsistence are worked out for you from the [COST daily allowance](https://www.cost.eu/daily_allowance) for the country and number of days), so that the Grant Reviewers can assess whether the proposed budget is reasonable and eligible.
 
 🔹 **All visible output** produced with support from these funding schemes **must acknowledge the support of the COST Action** and whenever possible use the COST and EEG101 logos (e.g. on presentation slides and posters). Manuscripts must include the following acknowledgement statement:
 

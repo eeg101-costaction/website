@@ -54,14 +54,44 @@ const GRANTS = {
 //
 // questions: the proposal questions each scheme asks, using the answer fields
 // summary, workplan, outcomes, relevance and benefit (word limits in GRANTS.words).
-const CV = { id: 'cv', label: 'Your CV (max. 2 pages)', required: true };
+const CV = { id: 'cv', label: 'Your CV', required: true };
 // A Word template for the host's confirmation, on the website. (COST's own is
 // only inside e-COST, which applicants reach only once their grant is accepted.)
 const HOST_TEMPLATE = 'https://www.eeg101.eu/assets/docs/eeg101-stsm-host-confirmation-template.docx';
 const ACCEPTANCE = { id: 'acceptance', label: 'Acceptance or invitation letter from the conference organisers (or proof of submission if you are still waiting)', required: true };
 // Asked in every scheme, and scored by reviewers (see CRITERIA).
 const CONTRIBUTION = { id: 'contribution', label: 'Your contribution to EEG101 to date', hint: 'What you have done in the Action so far: Working Group activity, meetings, training schools, shared data, tools or protocols, roles you hold. If you joined recently, say how you have started to take part and plan to. This is one of the evaluation criteria: reviewers score it.' };
-const TRAVEL_BUDGET = ['Travel', 'Accommodation', 'Subsistence (meals, local transport)', 'Other'];
+// Accommodation and subsistence are not costed by the applicant: they are the
+// COST daily allowance for the country of the activity, times the number of
+// days. Rates from COST's table (www.cost.eu/daily_allowance); update them
+// here when COST publishes a new table.
+const DAILY_ALLOWANCE = {
+  category: 'Accommodation and subsistence (COST daily allowance)',
+  from: '1 November 2026',
+  url: 'https://www.cost.eu/daily_allowance',
+  other: 248,
+  rates: {
+    'Albania': 197, 'Armenia': 197, 'Austria': 217, 'Belgium': 248, 'Bosnia and Herzegovina': 213, 'Bulgaria': 208,
+    'Croatia': 213, 'Cyprus': 222, 'Czechia': 208, 'Denmark': 227, 'Estonia': 209, 'Finland': 225, 'France': 242,
+    'Georgia': 208, 'Germany': 230, 'Greece': 211, 'Hungary': 208, 'Iceland': 225, 'Ireland': 229, 'Israel': 213,
+    'Italy': 219, 'Latvia': 208, 'Lithuania': 199, 'Luxembourg': 223, 'Malta': 211, 'Moldova': 197, 'Montenegro': 199,
+    'Netherlands': 229, 'North Macedonia': 208, 'Norway': 248, 'Poland': 212, 'Portugal': 213, 'Romania': 204,
+    'Serbia': 208, 'Slovakia': 206, 'Slovenia': 204, 'Spain': 209, 'Sweden': 248, 'Switzerland': 227, 'Türkiye': 208,
+    'Ukraine': 208, 'United Kingdom': 248
+  }
+};
+const TRAVEL_BUDGET = ['Travel', DAILY_ALLOWANCE.category, 'Other'];
+
+// The daily allowance an application can ask for: the rate for the host or
+// conference country times the days of the activity. Null when the activity
+// has no place (online) or no dates yet.
+function allowanceFor(scheme, a) {
+  const country = scheme.kind === 'stsm' ? a.host_country : (scheme.kind === 'conference' && a.attendance !== 'Online' ? a.conference_country : '');
+  if (!country || !a.start_date || !a.end_date || a.end_date < a.start_date) return null;
+  const rate = DAILY_ALLOWANCE.rates[country] || DAILY_ALLOWANCE.other;
+  const days = daysBetween(a.start_date, a.end_date);
+  return { country: country, rate: rate, days: days, amount: rate * days };
+}
 const CONFERENCE_RULES = [
   'The conference must be a high-level one organised entirely by others, not by EEG101 or another COST Action.',
   'Up to €2,500 to attend in person, or €500 to attend online.',
@@ -379,6 +409,7 @@ function applyConfig(preselect, preselectCall) {
     careerStages: CAREER_STAGES,
     workingGroups: WORKING_GROUPS,
     words: GRANTS.words,
+    dailyAllowance: DAILY_ALLOWANCE,
     maxFileMb: GRANTS.maxFileBytes / 1024 / 1024,
     started: started, startedSig: sign('started:' + started),
     captcha: !!PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET'),
@@ -573,6 +604,13 @@ function validateApplication(p, call, today) {
     if (!l.description) fail('Please describe every budget line.');
     if (!(l.amount > 0) || l.amount > max) fail('Every budget line needs an amount in euros.');
   });
+  const allowanceLines = a.budget.filter(l => l.category === DAILY_ALLOWANCE.category);
+  if (allowanceLines.length > 1) fail('Please put accommodation and subsistence on one budget line.');
+  if (allowanceLines.length) {
+    const da = allowanceFor(scheme, a);
+    if (!da) fail('Accommodation and subsistence apply only to an activity with a place and dates.');
+    if (allowanceLines[0].amount > da.amount) fail(`Accommodation and subsistence can be at most €${da.amount} (${da.days} days × €${da.rate}, the COST daily allowance for ${da.country}).`);
+  }
   a.total = Math.round(a.budget.reduce((s, l) => s + l.amount, 0) * 100) / 100;
   a.max = max;
   if (a.total > max) fail(`The total requested (€${a.total.toFixed(2)}) is more than the maximum for ${a.attendance === 'Online' ? 'attending online with ' : ''}a ${scheme.short} (€${max}).`);
@@ -1482,7 +1520,7 @@ function deleteCall(key, id) {
   requireReviewer(key, true);
   const call = readCalls().filter(c => c.id === String(id))[0];
   if (!call) throw new Error('That call no longer exists.');
-  if (rowsAsObjects(tab('Applications')).some(r => String(r['Call']) === call.id)) throw new Error('This call has applications, so it cannot be deleted. Close it instead.');
+  if (rowsAsObjects(tab('Applications')).some(r => String(r['Call']) === call.id)) throw new Error('This call has applications, so it cannot be deleted. Close it instead, or, if they are only tests, delete each application first (open it, then "Delete this application" at the bottom).');
   tab('Calls').deleteRow(call.row);
   return listCalls(key);
 }
@@ -1738,6 +1776,32 @@ function saveDecisions(key, changes) {
   return listApplications(key);
 }
 
+// Chair only: removes a test or spam application completely, so that it is
+// as if it was never submitted: its row, its reviews, and its Drive folder
+// (moved to the Drive bin, where it can still be recovered for 30 days). The
+// chair must type the application's ID to confirm. Once a call has no
+// applications left, it can be deleted too.
+function deleteApplication(key, id, confirmId) {
+  requireReviewer(key, true);
+  id = String(id || '');
+  if (!id || String(confirmId || '').trim() !== id) throw new Error(`Type ${id} exactly to confirm.`);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const apps = tab('Applications');
+    const r = rowsAsObjects(apps).filter(x => String(x['ID']) === id)[0];
+    if (!r) throw new Error('Application not found.');
+    const reviews = tab('Reviews');
+    rowsAsObjects(reviews).filter(x => String(x['Application ID']) === id).map(x => x._row).sort((a, b) => b - a).forEach(row => reviews.deleteRow(row));
+    apps.deleteRow(r._row);
+    const folder = String(r['Drive folder'] || '').match(/folders\/([A-Za-z0-9_-]+)/);
+    if (folder) { try { DriveApp.getFolderById(folder[1]).setTrashed(true); } catch (err) { /* already gone */ } }
+  } finally {
+    lock.releaseLock();
+  }
+  return listApplications(key);
+}
+
 // Totals for the reports page: by scheme, month, gender, ITC, YRI, career stage
 // and country, for everything submitted and for what was funded. Chairs only
 // when review is blind, as the funded list names people.
@@ -1745,7 +1809,8 @@ function getReport(key) {
   const me = requireReviewer(key, false, true);
   const settings = readSettings();
   if (isBlind(me, null) && readCalls().some(c => c.blind)) throw new Error('Reports are for chairs while review is blind.');
-  const apps = rowsAsObjects(tab('Applications'));
+  // A withdrawn application is left out of the reports, as if never submitted.
+  const apps = rowsAsObjects(tab('Applications')).filter(r => String(r['Decision']) !== 'Withdrawn');
   const funded = apps.filter(r => String(r['Decision']) === 'Funded');
   const names = {}; readCalls().forEach(c => { names[c.id] = c.name; });
   const callName = r => names[String(r['Call'])] || String(r['Call'] || '');

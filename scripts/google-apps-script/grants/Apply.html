@@ -18,6 +18,8 @@ p{margin:0 0 12px}
 .progress li{font:700 12px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg-alt);border-radius:999px;padding:5px 11px}
 .progress li.on{background:var(--primary);color:#fff}.progress li.past{background:var(--primary-light);color:var(--primary)}
 label{display:block;font:700 14px var(--ui);margin:0 0 14px}
+.req{color:#b91c1c;font-weight:700}
+.reqnote{font:400 13px var(--ui);color:var(--muted);margin:0 0 12px}
 .hint{display:block;font:400 13px/1.5 var(--ui);color:var(--muted);margin-top:3px}
 input,select,textarea{background:#fff;border:1px solid var(--border);border-radius:6px;color:var(--text);font:400 15px var(--ui);margin-top:6px;padding:10px 12px;width:100%}
 textarea{min-height:120px;resize:vertical;line-height:1.5}
@@ -116,6 +118,18 @@ function countryNote(c) {
   if (CONFIG.costMembers.indexOf(c) >= 0) return '';
   return `${c} is not a COST Member or Near Neighbour Country, so COST grants are normally not available. You can still apply, and reviewers will check.`;
 }
+// Accommodation and subsistence: the COST daily allowance for the country of
+// the activity, times its days. Mirrors allowanceFor() in Code.gs.
+function allowance() {
+  const s = scheme(), da = CONFIG.dailyAllowance;
+  if (!s || !da) return null;
+  const country = s.kind === 'stsm' ? state.host_country : (s.kind === 'conference' && state.attendance === 'Face to face' ? state.conference_country : '');
+  if (!country || !state.start_date || !state.end_date || state.end_date < state.start_date) return null;
+  const rate = da.rates[country] || da.other, n = days(state.start_date, state.end_date);
+  return { country: country, rate: rate, days: n, amount: rate * n };
+}
+function isAllowance(l) { return CONFIG.dailyAllowance && l.category === CONFIG.dailyAllowance.category; }
+
 function total() { return Math.round((state.budget || []).reduce((s, l) => s + (Number(l.amount) || 0), 0) * 100) / 100; }
 
 function loadDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
@@ -131,8 +145,12 @@ new ResizeObserver(() => tellParent('eeg101-grant-height')).observe(app);
 
 /* -------------------------------------------------------------- fields */
 
+// A red asterisk on every required question; optional ones say "(optional)".
+function mark(label, required) { return required ? `${label}<span class="req" aria-hidden="true"> *</span>` : label; }
+
 function field(name, label, opts) {
   opts = opts || {};
+  label = mark(label, opts.required !== false);
   const value = state[name] == null ? '' : state[name];
   const hint = opts.hint ? `<span class="hint">${opts.hint}</span>` : '';
   const attrs = `name="${name}" id="f_${name}"${opts.required === false ? '' : ' required'}${opts.attrs ? ' ' + opts.attrs : ''}`;
@@ -147,7 +165,7 @@ function field(name, label, opts) {
 }
 
 function radios(name, legend, options, hint) {
-  return `<fieldset><legend>${legend}</legend>${hint ? `<span class="hint" style="margin:-4px 0 8px">${hint}</span>` : ''}<div class="choices">${options.map(o => `<label class="choice"><input type="radio" name="${name}" value="${esc(o)}"${state[name] === o ? ' checked' : ''}> ${esc(o)}</label>`).join('')}</div></fieldset>`;
+  return `<fieldset><legend>${mark(legend, !/\(optional\)/.test(legend))}</legend>${hint ? `<span class="hint" style="margin:-4px 0 8px">${hint}</span>` : ''}<div class="choices">${options.map(o => `<label class="choice"><input type="radio" name="${name}" value="${esc(o)}"${state[name] === o ? ' checked' : ''}> ${esc(o)}</label>`).join('')}</div></fieldset>`;
 }
 
 /* --------------------------------------------------------------- steps */
@@ -193,7 +211,7 @@ function wordTemplate(call, id) {
 <h2>1. About you</h2><table border="1" cellpadding="5" cellspacing="0" width="100%">${row('First and last name')}${row('Email')}${row('Current position')}${row('Career stage')}${row('Institution and department')}${row('Country of your institution')}${row('ORCID iD (optional)')}${row('Are you under 40? (Young Researcher and Innovator)', 'Yes / No')}${row('Are you an early-career researcher?', 'PhD student, or PhD within the last 8 years (excluding career breaks)')}${row('Gender', 'Prefer not to say is always an option')}${row('Are you a member of the EEG101 COST Action?', 'You must be, to apply')}${row('Working Groups (if a member)', CONFIG.workingGroups.join(' / '))}</table>
 <h2>2. Activity and dates</h2><table border="1" cellpadding="5" cellspacing="0" width="100%">${activity}</table>
 <h2>3. Your proposal</h2>${box('Title', 0, '')}${qs}
-<h2>4. Budget</h2><p class="h">In euros, up to ${max} in total. Categories: ${e(s.budget.join(', '))}${s.budgetOnline ? ` (online: ${e(s.budgetOnline.join(', '))})` : ''}. Grants do not cover salaries or other employment costs.</p>
+<h2>4. Budget</h2><p class="h">In euros, up to ${max} in total. Categories: ${e(s.budget.join(', '))}${s.budgetOnline ? ` (online: ${e(s.budgetOnline.join(', '))})` : ''}.${s.budget.indexOf(CONFIG.dailyAllowance.category) >= 0 ? ` Accommodation and subsistence is the COST daily allowance: number of days × the rate for the country you will be in (${e(CONFIG.dailyAllowance.url.replace('https://', ''))}); the online form works it out for you.` : ''} Grants do not cover salaries or other employment costs.</p>
 <table border="1" cellpadding="5" cellspacing="0" width="100%"><tr><td class="l"><b>Category</b></td><td class="l"><b>What it covers</b></td><td class="l"><b>Amount (€)</b></td></tr>${'<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'.repeat(5)}<tr><td colspan="2"><b>Total</b></td><td>&nbsp;</td></tr></table>
 ${box('Justification of costs', CONFIG.words.justification, 'How you estimated each cost (quotes, typical prices, daily rates), so reviewers can judge whether it is reasonable.')}
 <h2>5. Documents to upload (PDF, up to ${CONFIG.maxFileMb} MB each)</h2><ul>${docs.map(d => `<li>${e(d.label)}${d.required === false ? ' (optional)' : ''}${d.template ? ` · template: ${e(d.template)}` : ''}</li>`).join('')}</ul>
@@ -303,18 +321,27 @@ function viewBudget() {
   <table class="budget"><thead><tr><th style="width:30%">Category</th><th>What it covers</th><th style="width:20%">Amount (€)</th><th style="width:1%"></th></tr></thead><tbody>
   ${state.budget.map((l, i) => `<tr><td><select data-line="${i}" data-key="category" aria-label="Category"><option value="">Select…</option>${categories().map(c => `<option${c === l.category ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></td>
   <td><input data-line="${i}" data-key="description" value="${esc(l.description)}" aria-label="What it covers" placeholder="e.g. Return flight Lisbon–Leeds"></td>
-  <td><input data-line="${i}" data-key="amount" type="number" min="0" step="0.01" value="${esc(l.amount)}" aria-label="Amount in euros"></td>
+  <td><input data-line="${i}" data-key="amount" type="number" min="0" step="0.01" value="${esc(l.amount)}" aria-label="Amount in euros"${isAllowance(l) && allowance() ? ` max="${allowance().amount}"` : ''}></td>
   <td>${state.budget.length > 1 ? `<button type="button" class="link" data-remove="${i}" aria-label="Remove this line">Remove</button>` : ''}</td></tr>`).join('')}
   </tbody></table>
+  ${categories().indexOf((CONFIG.dailyAllowance || {}).category) >= 0 ? `<p class="hint" id="daNote">${allowanceText()}</p>` : ''}
   <button type="button" class="btn secondary small" id="addLine">+ Add a line</button>
   <div class="total" id="totalLine"><span>Total requested</span><span id="totalValue"></span></div>
   ${field('justification', 'Justification of costs', { type: 'textarea', words: CONFIG.words.justification, hint: 'Explain how you estimated each cost (quotes, typical prices, daily rates) so reviewers can judge whether it is reasonable.' })}`;
 }
 
+function allowanceText() {
+  const da = CONFIG.dailyAllowance, a = allowance();
+  const link = `<a href="${esc(da.url)}" target="_blank" rel="noopener">COST daily allowance</a>`;
+  return a
+    ? `<strong>Accommodation and subsistence</strong> is the ${link} for ${esc(a.country)}: ${a.days} day${a.days === 1 ? '' : 's'} × ${money(a.rate)} = <strong>${money(a.amount)}</strong>. Choose that category and the amount is filled in for you; you can ask for less. Rates as of ${esc(da.from)}.`
+    : `<strong>Accommodation and subsistence</strong> is the ${link}: number of days × the rate for the country you will be in. Give your dates and ${scheme().kind === 'stsm' ? 'host country' : 'the conference country'} in step 3 and it is worked out for you.`;
+}
+
 function viewDocuments() {
   const s = scheme();
   return `<h2>Documents</h2><p class="lead">PDF files only, up to ${CONFIG.maxFileMb} MB each. Each file uploads as soon as you choose it.</p>
-  ${allDocuments().map(d => { const needed = d.required || (d.requiredIf && state[d.requiredIf] === 'Yes'); const doc = state.documents[d.id]; return `<div class="doc"><strong>${esc(d.label)}${needed ? '' : ' (optional)'}</strong>${d.template ? `<a href="${esc(d.template)}" target="_blank" rel="noopener">Download the template (Word)</a> for your host to fill in, sign and return to you.` : ''}
+  ${allDocuments().map(d => { const needed = d.required || (d.requiredIf && state[d.requiredIf] === 'Yes'); const doc = state.documents[d.id]; return `<div class="doc"><strong>${needed ? mark(esc(d.label), true) : esc(d.label) + ' (optional)'}</strong>${d.template ? `<a href="${esc(d.template)}" target="_blank" rel="noopener">Download the template (Word)</a> for your host to fill in, sign and return to you.` : ''}
   <input type="file" accept="application/pdf,.pdf" data-doc="${d.id}" aria-label="${esc(d.label)}">
   <span class="status${doc ? ' ok' : ''}" id="status_${d.id}">${doc ? '✓ Uploaded: ' + esc(doc.name) : (needed ? 'Required' : 'Not uploaded')}</span></div>`; }).join('')}`;
 }
@@ -329,9 +356,9 @@ function viewReview() {
   ];
   return `<h2>Check and submit</h2><p class="lead">Please check your answers. You can go back to change anything.</p>
   <div class="summary"><dl>${rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>
-  <label class="consent"><input type="checkbox" name="confirm_accurate"${state.confirm_accurate ? ' checked' : ''}><span>The information in this application is accurate and complete.</span></label>
-  <label class="consent"><input type="checkbox" name="confirm_rules"${state.confirm_rules ? ' checked' : ''}><span>If my application is accepted, I will then apply through e-COST, with my CV in my e-COST profile, as COST requires. If funded, I will follow the COST rules for this grant, complete the activity by ${esc(periodEndText())}, report in e-COST within 30 days of the end, and acknowledge EEG101 and COST in any outputs.</span></label>
-  <label class="consent"><input type="checkbox" name="confirm_privacy"${state.confirm_privacy ? ' checked' : ''}><span>I agree to EEG101 storing this application and my documents, sharing them with the grant reviewers, and using anonymised totals (such as gender, ITC and career stage) in reports to COST, as described in the <a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+  <label class="consent"><input type="checkbox" name="confirm_accurate"${state.confirm_accurate ? ' checked' : ''}><span>The information in this application is accurate and complete.<span class="req" aria-hidden="true"> *</span></span></label>
+  <label class="consent"><input type="checkbox" name="confirm_rules"${state.confirm_rules ? ' checked' : ''}><span>If my application is accepted, I will then apply through e-COST, with my CV in my e-COST profile, as COST requires. If funded, I will follow the COST rules for this grant, complete the activity by ${esc(periodEndText())}, report in e-COST within 30 days of the end, and acknowledge EEG101 and COST in any outputs.<span class="req" aria-hidden="true"> *</span></span></label>
+  <label class="consent"><input type="checkbox" name="confirm_privacy"${state.confirm_privacy ? ' checked' : ''}><span>I agree to EEG101 storing this application and my documents, sharing them with the grant reviewers, and using anonymised totals (such as gender, ITC and career stage) in reports to COST, as described in the <a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">privacy notice</a>.<span class="req" aria-hidden="true"> *</span></span></label>
   ${field('signature', 'Type your full name as your signature')}
   <div class="trap"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>`;
 }
@@ -391,6 +418,10 @@ function problems() {
     if (!lines.length) out.push('Add at least one budget line.');
     if (lines.some(l => !l.category || !String(l.description || '').trim() || !(Number(l.amount) > 0))) out.push('Give every budget line a category, a description and an amount.');
     if (lines.some(l => l.category && categories().indexOf(l.category) < 0)) out.push('Choose the category of each line again: the options depend on how you attend.');
+    const daLines = lines.filter(isAllowance), da = allowance();
+    if (daLines.length > 1) out.push('Put accommodation and subsistence on one line.');
+    if (daLines.length && !da) out.push('Accommodation and subsistence need your dates and the country you will be in (step 3).');
+    if (daLines.length && da && Number(daLines[0].amount) > da.amount) out.push(`Accommodation and subsistence can be at most ${money(da.amount)} (${da.days} days × ${money(da.rate)}).`);
     if (total() > maxOf()) out.push(`The total is more than the ${euros(maxOf())} maximum.`);
     if (!String(state.justification || '').trim()) out.push('Justify your costs.');
     if (words(state.justification) > CONFIG.words.justification) out.push(`Shorten the justification to ${CONFIG.words.justification} words.`);
@@ -411,7 +442,7 @@ function problems() {
 function render(errors) {
   app.innerHTML = `<ol class="progress">${STEPS.map((s, i) => `<li class="${i === step ? 'on' : i < step ? 'past' : ''}">${i + 1}. ${esc(s)}</li>`).join('')}</ol>
   ${errors && errors.length ? `<div class="errors" role="alert">Please fix the following:<ul>${errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
-  <form id="form" novalidate>${VIEWS[step]()}
+  <form id="form" novalidate>${step > 0 ? '<p class="reqnote"><span class="req">*</span> Required</p>' : ''}${VIEWS[step]()}
   <div class="nav"><span>${step > 0 ? '<button type="button" class="btn secondary" id="back">← Back</button>' : ''}</span>
   <span style="display:flex;align-items:center;gap:12px"><span class="saved">Your answers are kept on this device until you submit.</span>
   <button type="submit" class="btn" id="next">${step === STEPS.length - 1 ? 'Submit application' : 'Continue →'}</button></span></div></form>`;
@@ -458,7 +489,16 @@ function onChange(e) {
   const el = e.target;
   if (!el.name && !el.dataset.line) return;
   if (el.type === 'file') return;
-  if (el.dataset.line != null) { state.budget[Number(el.dataset.line)][el.dataset.key] = el.value; }
+  if (el.dataset.line != null) {
+    const line = state.budget[Number(el.dataset.line)];
+    line[el.dataset.key] = el.value;
+    if (el.dataset.key === 'category' && e.type === 'change' && isAllowance(line) && allowance()) {
+      const a = allowance();
+      line.amount = String(a.amount);
+      if (!String(line.description || '').trim()) line.description = `${a.days} days × ${money(a.rate)} (${a.country})`;
+      saveDraft(); render(); return;
+    }
+  }
   else if (el.name === 'working_groups') { state.working_groups = Array.from(document.querySelectorAll('input[name=working_groups]:checked')).map(x => x.value); }
   else if (el.type === 'checkbox') { state[el.name] = el.checked; }
   else if (el.type === 'radio') { if (el.checked) state[el.name] = el.value; }

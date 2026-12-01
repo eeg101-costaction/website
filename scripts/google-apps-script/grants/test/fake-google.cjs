@@ -59,6 +59,7 @@ function makeGoogle(opts = {}) {
     getFoldersByName(n) { const list = Object.values(state.folders).filter(f => f.parent === this && f.name === n); return iter(list); }
     getFiles() { return iter(Object.values(state.files).filter(f => f.folder === this && !f.trashed)); }
     addViewer(e) { this.viewers.push(e); } addEditor(e) { this.viewers.push(e); }
+    setTrashed(t) { this.trashed = t; return this; }
   }
   const iter = list => { let i = 0; return { hasNext: () => i < list.length, next: () => list[i++] }; };
 
