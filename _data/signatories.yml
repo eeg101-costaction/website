@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-11-24"
+generated: "2026-11-30"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 199
-public_count: 158
+total: 208
+public_count: 166
 
 people:
   - name: "Enes Abanoz"
@@ -50,6 +50,8 @@ people:
     affiliation: "Center for Mind/Brain Sciences (CIMeC), University of Trento, Italy"
   - name: "Anne Buot"
     affiliation: "GHU Paris Psychiatrie et Neurosciences"
+  - name: "Liyu Cao"
+    affiliation: "Zhejiang University"
   - name: "Sandra Carvalho"
     affiliation: "Department of Basic Psychology, School of Psychology, University of Minho"
   - name: "Chiara Catalano"
@@ -72,6 +74,8 @@ people:
     affiliation: "KUTAHYA HEALTH SCIENCE UNIVERSITY"
   - name: "Anya Dietrich"
     affiliation: "MEG lab, CoBIC, Goethe University"
+  - name: "Hanneke van Dijk"
+    affiliation: "Synaeda Research; Brain Stimulation & Cognition, Department of Cognitive Neuroscience, Faculty of Psychology and Neuroscience, Maastricht University"
   - name: "FATMA NUR DOLU"
     affiliation: "BILKENT UNIVERSITY | KONYA FOOD AND AGRICULTURE UNIVERSITY"
   - name: "Sarshar Dorosti"
@@ -176,6 +180,8 @@ people:
     affiliation: "Politecnico di Bari"
   - name: "aHMAD LOTFI"
     affiliation: "PhD student"
+  - name: "Karina Maciejewska"
+    affiliation: "University of Silesia in Katowice"
   - name: "Mohammad Kaif Mansoori"
     affiliation: "Aligarh Muslim University"
   - name: "Gabriela Mariana Marcu"
@@ -228,6 +234,8 @@ people:
     affiliation: "University of Bergen"
   - name: "Blake Phillips"
     affiliation: "Mental Health Brand Founder"
+  - name: "Mehmet Melih PINARBASI"
+    affiliation: "Hacettepe University"
   - name: "Daghan Piskin"
     affiliation: "Exercise Science & Neuroscience, Paderborn University"
   - name: "Christina Plomariti"
@@ -240,6 +248,8 @@ people:
     affiliation: "Cardiff Metropolitan University"
   - name: "Rodrigo Cáceres Robles"
     affiliation: "Universidad Nacional Mayor de San Marcos"
+  - name: "Bart Roussard"
+    affiliation: "Psychiatrist/hospital/outpatient"
   - name: "Mary Anne Ryan"
     affiliation: "INFANT research centre ucc"
   - name: "Chiara Saracini"
@@ -256,6 +266,8 @@ people:
     affiliation: "SAGE University"
   - name: "René Skukies"
     affiliation: "SimTech - University of Stuttgart"
+  - name: "Cameron Smith"
+    affiliation: "University of Leeds"
   - name: "Piotr Sobaniec"
     affiliation: "Medical University of Bialystok"
   - name: "Ronen Sosnik"
@@ -268,6 +280,8 @@ people:
     affiliation: "Cognitive Neuroscience Department, Research and Development Institute \"Life Activities Advancement Institute\", Belgrade, Serbia"
   - name: "Sredha S Sunil"
     affiliation: "BITS Pilani K K Birla Goa Campus"
+  - name: "Peter Szigeti"
+    affiliation: "Óbudai Egyetem (AIAMDI) Phd candidate, Sapientia Hungarian University of Transylvania"
   - name: "havva nur taş"
     affiliation: "Bartın University"
   - name: "Sema Nur Albayrak Taştemir"
@@ -298,6 +312,8 @@ people:
     affiliation: "University of Copenhagen"
   - name: "Vaishali Vinod"
     affiliation: "Kiel University"
+  - name: "Vaishali Vinod"
+    affiliation: "Christian-Albrechts University of Kiel"
   - name: "Andrea Vranic"
     affiliation: "Department of Psychology, University of Zagreb"
   - name: "Ingmar Engbert Jacob de Vries"
