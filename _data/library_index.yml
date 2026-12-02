@@ -5,10 +5,10 @@
 # lists the Library page filters by. Edit library.yml for curated entries,
 # or the Zotero group for Framework entries, then re-run the script.
 
-generated: "2026-11-30"
-total: 366
+generated: "2026-12-02"
+total: 367
 curated_count: 12
-framework_count: 354
+framework_count: 355
 
 collections:
   - slug: "eeg101"
@@ -16,7 +16,7 @@ collections:
     count: 12
   - slug: "framework"
     name: "Community Framework"
-    count: 354
+    count: 355
 
 sections:
   - slug: "educational"
@@ -33,14 +33,14 @@ sections:
     count: 95
   - slug: "responsibility"
     name: "Responsibility"
-    count: 125
+    count: 126
   - slug: "societal"
     name: "Societal and technological responsibility"
     count: 2
 
 types:
   - name: "Journal Article"
-    count: 222
+    count: 223
   - name: "Webpage"
     count: 82
   - name: "Preprint"
@@ -72,7 +72,7 @@ languages:
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 116
+    count: 117
 
 items:
   - id: "skoric-2026-cmpb"
@@ -454,6 +454,37 @@ items:
       - "Global neuroscience"
       - "History"
       - "Open Science"
+  - id: "MIPUNPH4"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "Rethinking laboratory sustainability"
+    authors: "Katherine Kelly"
+    year: "2026"
+    venue: "eLife"
+    added: "2026-12-01T18:25:06Z"
+    modified: "2026-12-01T18:25:07Z"
+    type_label: "Journal Article"
+    language: "Not specified"
+    image: ""
+    placeholder: "/assets/images/library/article.svg"
+    url: "https://doi.org/10.7554/eLife.113403"
+    doi: "10.7554/eLife.113403"
+    abstract: "Green lab initiatives like My Green Lab and LEAF (Laboratory Efficiency Assessment Framework), are paving the way towards sustainable research by promoting resource efficiency, energy conservation, and waste reduction through behavioral changes. However, these initiatives focus almost exclusively on material consumption, overlooking deeper facets of scientific waste that stem from questionable research practices: the environmental cost of unnecessary or poorly designed experiments, discarded null results, unreproducible research, and distorted reporting. I argue that a more meaningful discussion of scientific sustainability must look beyond physical resource management to examine the scientific process itself; to rethink the questions we ask, the experiments we do, and how we communicate our findings. To build a truly sustainable scientific ecosystem, Green Lab initiatives must join forces with Open Science and research integrity movements to update not only the hardware, but also the software of science."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/MIPUNPH4"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["responsibility"]
+    section_titles: ["Responsibility"]
+    tags:
+      - "green labs"
+      - "lab culture"
+      - "sustainability"
+      - "sustainable science"
   - id: "6JXD8XLV"
     collection: "framework"
     collection_label: "Community Framework"
