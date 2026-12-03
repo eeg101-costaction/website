@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-02"
+generated: "2026-12-03"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 208
-public_count: 166
+total: 211
+public_count: 169
 
 people:
   - name: "Enes Abanoz"
@@ -66,6 +66,8 @@ people:
     affiliation: "Tecnológico de Estudio Superiores de Ecatepec"
   - name: "Damian Cruse"
     affiliation: "University of Birmingham"
+  - name: "Iustin Curcean"
+    affiliation: "University of Padova"
   - name: "Safa Mete Dagdas"
     affiliation: "Health Sciences University, Izmir Faculty of Medicine"
   - name: "Arnaud Delorme"
@@ -90,6 +92,8 @@ people:
     affiliation: "University of Stuttgart"
   - name: "Dalia Elnady"
     affiliation: "Beni-Suef university"
+  - name: "server göksel eraldemir"
+    affiliation: "Iskenderun Technical University"
   - name: "Kübra Eren"
     affiliation: "Boğaziçi University"
   - name: "Pablo Rodríguez-San Esteban"
@@ -214,6 +218,8 @@ people:
     affiliation: "KIRIKKALE UNIVERSITY"
   - name: "Faisal Mushtaq"
     affiliation: "University of Leeds"
+  - name: "Eraraya Morenzo Muten"
+    affiliation: "Ludwig-Maximilians-Universität"
   - name: "Trinh Nguyen"
     affiliation: "Heidelberg University"
   - name: "Guiomar Niso"
