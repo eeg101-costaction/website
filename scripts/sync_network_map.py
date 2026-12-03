@@ -482,6 +482,31 @@ def validate_headers(rows: list[dict[str, str]]) -> None:
 # Member mapping
 # ---------------------------------------------------------------------------
 
+REQUIRED_MEMBER_FIELDS = ("name", "email", "affiliation", "country")
+
+
+def blank_fields(row: dict[str, str]) -> list[str]:
+    name = " ".join(part for part in (clean(row.get("first name")), clean(row.get("last name"))) if part)
+    values = {
+        "name": name,
+        "email": clean(row.get("email")),
+        "affiliation": clean(row.get("affiliation")),
+        "country": normalise_country(row.get("country", "")),
+    }
+    return [field for field in REQUIRED_MEMBER_FIELDS if not values[field]]
+
+
+def split_incomplete(rows: list[dict[str, str]]) -> tuple[list[dict[str, str]], list[list[str]]]:
+    """Complete rows, and for each incomplete one the names of its blank fields
+    (never its contents, which may identify the person in a public log)."""
+    complete: list[dict[str, str]] = []
+    incomplete: list[list[str]] = []
+    for row in rows:
+        blank = blank_fields(row)
+        (incomplete.append(blank) if blank else complete.append(row))
+    return complete, incomplete
+
+
 def map_members(
     rows: Iterable[dict[str, str]],
     locations: dict[tuple[str, str], dict[str, Any]],
@@ -617,6 +642,19 @@ def build_dataset(
                 locations[(aff_key, ascii_key(loc["country"]))] = loc
         print(f"Injected {len(overrides)} override location(s) into the location index.", flush=True)
 
+    # A member whose eCOST profile is incomplete (no name, email, affiliation or
+    # country, typically someone who has only just joined) cannot be placed or
+    # listed. Leave them out this time instead of failing the whole sync: they
+    # appear automatically once their profile is filled in.
+    rows, incomplete = split_incomplete(rows)
+    if incomplete:
+        fields = sorted({field for blank in incomplete for field in blank})
+        print(
+            f"::warning::{len(incomplete)} member(s) left out because their eCOST profile has a blank "
+            f"{', '.join(fields)}. They will appear once the profile is completed in eCOST.",
+            flush=True,
+        )
+
     sites, unresolved = map_members(rows, locations)
 
     if unresolved:
@@ -717,6 +755,7 @@ def build_dataset(
         "baseline_member_count": baseline_count,
         "resolved_member_count": sum(site["member_count"] for site in sites),
         "pending_member_count": len(unresolved),
+        "incomplete_profiles_left_out": len(incomplete),
         "unresolved_institutions": [
             {"affiliation": m["affiliation"], "country": m["country"]} for m in unresolved
         ],
