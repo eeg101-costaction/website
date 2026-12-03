@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 597,
+  "member_count": 599,
   "site_count": 339,
   "country_count": 59,
   "countries": [
@@ -152,7 +152,7 @@
     {
       "name": "Italy",
       "site_count": 24,
-      "member_count": 31
+      "member_count": 32
     },
     {
       "name": "Japan",
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 63,
-      "member_count": 115
+      "member_count": 116
     },
     {
       "name": "United Kingdom",
@@ -2473,7 +2473,7 @@
       "location_confidence": "high",
       "members": [
         {
-          "name": "begüm kara gülay",
+          "name": "Begum Kara Gulay",
           "affiliation": "Dokuz Eylul University",
           "working_groups": [
             "WG1",
@@ -4021,6 +4021,18 @@
       "location_confidence": "high",
       "members": [
         {
+          "name": "server göksel eraldemir",
+          "affiliation": "Iskenderun Technical University",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "sgoksel.eraldemir [at] iste [dot] edu [dot] tr",
+          "homepage": "https://www.webofscience.com/wos/author/record/PVD-5824-2026; https://orcid.org/0000-0003-0835-2601; https://scholar.google.com/citations?user=gWjys9YAAAAJ&hl=tr&oi=ao",
+          "orcid": "0000-0003-0835-2601"
+        },
+        {
           "name": "Tülay Karakaş",
           "affiliation": "Istanbul Technical University",
           "working_groups": [
@@ -4033,7 +4045,7 @@
           "orcid": "0000-0001-8343-360X"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
         "WG1",
         "WG2",
@@ -10444,12 +10456,24 @@
           "email": "antonio.maffei [at] unipd [dot] it",
           "homepage": "https://www.researchgate.net/profile/Antonio-Maffei-2",
           "orcid": "0000-0003-4470-6243"
+        },
+        {
+          "name": "Iustin Curcean",
+          "affiliation": "Università degli Studi di Padova",
+          "working_groups": [
+            "WG2",
+            "WG3"
+          ],
+          "email": "iustin.curcean [at] proton [dot] me",
+          "homepage": "https://www.researchgate.net/profile/Iustin-Curcean; https://scholar.google.com/citations?hl=en&user=tPgxemYAAAAJ",
+          "orcid": "0009-0005-9392-5647"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
         "WG1",
-        "WG2"
+        "WG2",
+        "WG3"
       ]
     },
     {

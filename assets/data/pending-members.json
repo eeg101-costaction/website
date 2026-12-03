@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T23:55:12+00:00",
+  "generated_at": "2026-12-03T08:33:12+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
   "pending_count": 15,
   "members": [
@@ -161,6 +161,18 @@
       "orcid": "0000-0003-2367-1811"
     },
     {
+      "name": "Amina Radoncic",
+      "affiliation": "VISOKOSKOLSKA USTANOVA INTERNACIONALNI BURC UNIVERZITET - International Burch University",
+      "country": "Bosnia and Herzegovina",
+      "working_groups": [
+        "WG1",
+        "WG2"
+      ],
+      "email": "amina.radoncic [at] stu [dot] ibu [dot] edu [dot] ba",
+      "homepage": "https://www.researchgate.net/profile/Amina-Radoncic?ev=hdr_xprf&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoiaG9tZSIsInBvc2l0aW9uIjoiZ2xvYmFsSGVhZGVyIn19",
+      "orcid": ""
+    },
+    {
       "name": "Sara Zago",
       "affiliation": "San Camillo IRCCS s.r.l.",
       "country": "Italy",
@@ -172,18 +184,6 @@
       "email": "sara.zago [at] hsancamillo [dot] it",
       "homepage": "",
       "orcid": "0000-0002-7831-3387"
-    },
-    {
-      "name": "Amina Radoncic",
-      "affiliation": "VISOKOSKOLSKA USTANOVA INTERNACIONALNI BURC UNIVERZITET - International Burch University",
-      "country": "Bosnia and Herzegovina",
-      "working_groups": [
-        "WG1",
-        "WG2"
-      ],
-      "email": "amina.radoncic [at] stu [dot] ibu [dot] edu [dot] ba",
-      "homepage": "https://www.researchgate.net/profile/Amina-Radoncic?ev=hdr_xprf&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoiaG9tZSIsInBvc2l0aW9uIjoiZ2xvYmFsSGVhZGVyIn19",
-      "orcid": ""
     }
   ]
 }
