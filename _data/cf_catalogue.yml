@@ -3,10 +3,10 @@
 # The EEG101 Community Framework resource catalogue, read from the public
 # Zotero group 5794905 at authoring time. Re-run the script to refresh.
 
-generated: "2026-11-30"
+generated: "2026-12-03"
 zotero_group: "5794905"
 zotero_url: "https://www.zotero.org/groups/5794905/library"
-item_count: 354
+item_count: 355
 
 sections:
   - slug: "educational"
@@ -33,7 +33,7 @@ sections:
     title: "Responsibility"
     anchor: "cf-responsibility"
     part: 3
-    count: 125
+    count: 126
   - slug: "societal"
     title: "Societal and technological responsibility"
     anchor: "cf-responsibility"
@@ -42,7 +42,7 @@ sections:
 
 types:
   - name: "Journal Article"
-    count: 210
+    count: 211
   - name: "Webpage"
     count: 82
   - name: "Preprint"
@@ -74,12 +74,12 @@ languages:
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 116
+    count: 117
 
 families:
   - slug: "bibliographic"
     label: "Bibliographic"
-    count: 251
+    count: 252
   - slug: "multimedia"
     label: "Multimedia"
     count: 4
@@ -669,6 +669,32 @@ items:
     tags:
       - "Epilepsy"
       - "Health services"
+  - id: "MIPUNPH4"
+    title: "Rethinking laboratory sustainability"
+    type: "journalArticle"
+    type_label: "Journal Article"
+    family: "bibliographic"
+    family_label: "Bibliographic"
+    creators: "Katherine Kelly"
+    year: "2026"
+    added: "2026-12-01T18:25:06Z"
+    modified: "2026-12-01T18:25:07Z"
+    language: "Unknown"
+    publication: "eLife"
+    url: "https://doi.org/10.7554/eLife.113403"
+    extra_url: ""
+    doi: "10.7554/eLife.113403"
+    abstract: "Green lab initiatives like My Green Lab and LEAF (Laboratory Efficiency Assessment Framework), are paving the way towards sustainable research by promoting resource efficiency, energy conservation, and waste reduction through behavioral changes. However, these initiatives focus almost exclusively on material consumption, overlooking deeper facets of scientific waste that stem from questionable research practices: the environmental cost of unnecessary or poorly designed experiments, discarded null results, unreproducible research, and distorted reporting. I argue that a more meaningful discussion of scientific sustainability must look beyond physical resource management to examine the scientific process itself; to rethink the questions we ask, the experiments we do, and how we communicate our findings. To build a truly sustainable scientific ecosystem, Green Lab initiatives must join forces with Open Science and research integrity movements to update not only the hardware, but also the software of science."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/MIPUNPH4"
+    sections: ["responsibility"]
+    section_titles: ["Responsibility"]
+    parts: [3]
+    tags:
+      - "green labs"
+      - "lab culture"
+      - "sustainability"
+      - "sustainable science"
   - id: "5S2KASVF"
     title: "Ten Simple Rules for Running a ReproducibiliTea Journal Club"
     type: "preprint"
