@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T05:59:00+00:00",
+  "generated_at": "2026-12-05T14:23:21+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 15,
+  "pending_count": 16,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -184,6 +184,17 @@
       "email": "sara.zago [at] hsancamillo [dot] it",
       "homepage": "",
       "orcid": "0000-0002-7831-3387"
+    },
+    {
+      "name": "Hafiz Ameti",
+      "affiliation": "Faculty of Medical sciences, Goce Delcev University",
+      "country": "North Macedonia",
+      "working_groups": [
+        "WG1"
+      ],
+      "email": "dr.ameti1991 [at] gmail [dot] com",
+      "homepage": "",
+      "orcid": ""
     }
   ]
 }
