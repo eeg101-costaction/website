@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-05"
+generated: "2026-12-06"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 214
-public_count: 171
+total: 215
+public_count: 172
 
 people:
   - name: "Enes Abanoz"
@@ -24,6 +24,8 @@ people:
     affiliation: "UNIVERSIDAD PONTIFICIA COMILLAS"
   - name: "João Amaro"
     affiliation: "University of Lisbon"
+  - name: "Hafiz Ameti"
+    affiliation: "Faculty of Medical sciences, Goce Delcev University"
   - name: "Markos Apostolakis"
     affiliation: "University of Cyprus"
   - name: "Dryden Arseneau"
