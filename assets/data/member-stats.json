@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T14:22:38+00:00",
-  "member_count": 603,
+  "generated_at": "2026-12-06T14:26:10+00:00",
+  "member_count": 604,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -18,7 +18,7 @@
         },
         {
           "label": "Female",
-          "count": 299
+          "count": 300
         },
         {
           "label": "Prefer not to say",
@@ -33,7 +33,7 @@
       "bars": [
         {
           "label": "ITC member",
-          "count": 251
+          "count": 252
         },
         {
           "label": "Non-ITC member",
@@ -52,7 +52,7 @@
         },
         {
           "label": "Standard member",
-          "count": 202
+          "count": 203
         }
       ]
     }

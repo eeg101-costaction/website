@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 603,
+  "member_count": 604,
   "site_count": 341,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 65,
-      "member_count": 119
+      "member_count": 120
     },
     {
       "name": "United Kingdom",
@@ -922,11 +922,25 @@
           "email": "bedizeke [at] outlook [dot] com",
           "homepage": "",
           "orcid": "0009-0005-4560-6748"
+        },
+        {
+          "name": "Sevdanur GENC",
+          "affiliation": "Balıkesir Üniversity",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "sevdanur.genc [at] balikesir [dot] edu [dot] tr",
+          "homepage": "sevdanurgenc.com; https://www.researchgate.net/profile/Sevdanur-Genc; https://akbis.balikesir.edu.tr/profil?id=genc-sevdanur; https://github.com/SevdanurGENC",
+          "orcid": "0000-0003-4774-9265"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
-        "WG2"
+        "WG1",
+        "WG2",
+        "WG3"
       ]
     },
     {
