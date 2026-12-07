@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-06"
+generated: "2026-12-07"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 215
-public_count: 172
+total: 216
+public_count: 173
 
 people:
   - name: "Enes Abanoz"
@@ -254,6 +254,8 @@ people:
     affiliation: "Aristotle University of Thessaloniki"
   - name: "Gilles Pourtois"
     affiliation: "CAPLAB - Ghent University"
+  - name: "Cassandra Gould van Praag"
+    affiliation: "RCM Cooperative"
   - name: "Valter Prpic"
     affiliation: "eCampus University"
   - name: "Ginu Rajan"
