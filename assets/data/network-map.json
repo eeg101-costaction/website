@@ -12089,6 +12089,17 @@
       "location_confidence": "geocoded",
       "members": [
         {
+          "name": "Cagri Arisoy",
+          "affiliation": "Yozgat Bozok University",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "cagri.arisoy [at] yobu [dot] edu [dot] tr",
+          "homepage": "https://avesis.bozok.edu.tr/cagri.arisoy",
+          "orcid": "0009-0005-0296-537X"
+        },
+        {
           "name": "Ekin Deniz Gumustas",
           "affiliation": "Yozgat Bozok University",
           "working_groups": [
@@ -12110,17 +12121,6 @@
           "email": "tugba.dere [at] yobu [dot] edu [dot] tr",
           "homepage": "https://account.ncbi.nlm.nih.gov/settings/",
           "orcid": ""
-        },
-        {
-          "name": "Çağrı Arısoy",
-          "affiliation": "Yozgat Bozok University",
-          "working_groups": [
-            "WG1",
-            "WG2"
-          ],
-          "email": "cagri.arisoy [at] yobu [dot] edu [dot] tr",
-          "homepage": "https://avesis.bozok.edu.tr/cagri.arisoy",
-          "orcid": "0009-0005-0296-537X"
         }
       ],
       "member_count": 3,
