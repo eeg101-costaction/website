@@ -9,7 +9,7 @@ dates:
   id: testing-2026-10-26
   edit_url: https://app.pagescms.org/eeg101-costaction/website/main/collection/dates/edit/_dates%2Ftesting-2026-10-26.md
 spotlights:
-- ready_for_review: false
+- ready_for_review: true
   title: Cognitive Load Increases Frontal Theta–Occipital Gamma Coupling in EEG
   card_title: Testing the theta–gamma theory of working memory with EEG
   subtitle: Ali Adeli Koudehi’s Conference Grant at the 2026 Cognitive Control and Performance Monitoring (CCPM) conference
@@ -44,6 +44,7 @@ spotlights:
   - EEG evidence that higher cognitive load during the N-back task was associated with stronger coupling between frontal theta phase and occipital gamma amplitude, an effect that appeared only in accurate responses
   - Improvements to the manuscript following questions from the audience and delegates about the analysis approach, including adding the Modulation Index to quantify coupling and a greater emphasis on the fronto-occipital connection
   - Manuscript in preparation for submission to a peer-reviewed journal
+  figures: []
   collaborators:
   - Ali Adeli Koudehi, Université de Lorraine (CNRS, IMOPA) and Aix-Marseille Université (CNRS, CRPN; AMSE)
   - Stéphane Luchini, Aix-Marseille Université (CNRS, AMSE)
@@ -60,6 +61,7 @@ spotlights:
   follow_up:
   - Making the data available for others to use in future research
   - Sharing the analysis code, including a new MATLAB function for permutation testing of mixed models as an alternative to a group-level t-test
+  links: []
   acknowledgement: This activity was supported through an EEG101 grant under COST Action CA24148.
   id: cognitive-load-increases-frontal-theta-occipital-gamma-coupling-in-eeg
   edit_url: https://app.pagescms.org/eeg101-costaction/website/main/collection/spotlights/edit/_spotlights%2Fcognitive-load-increases-frontal-theta-occipital-gamma-coupling-in-eeg.md
