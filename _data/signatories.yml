@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-08"
+generated: "2026-12-09"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 216
-public_count: 173
+total: 217
+public_count: 174
 
 people:
   - name: "Enes Abanoz"
@@ -280,6 +280,8 @@ people:
     affiliation: "SAGE University"
   - name: "René Skukies"
     affiliation: "SimTech - University of Stuttgart"
+  - name: "Vojtěch Smekal"
+    affiliation: "University College London"
   - name: "Cameron Smith"
     affiliation: "University of Leeds"
   - name: "Piotr Sobaniec"
