@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-09"
+generated: "2026-12-10"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 217
-public_count: 174
+total: 219
+public_count: 176
 
 people:
   - name: "Enes Abanoz"
@@ -140,6 +140,8 @@ people:
     affiliation: "Independent Researcher"
   - name: "Jelle Habay"
     affiliation: "Vrije Universiteit Brussel"
+  - name: "Neda Haghighi-Saber"
+    affiliation: "Alzahra University"
   - name: "Xun He"
     affiliation: "Bournemouth University"
   - name: "Arild Hestvik"
@@ -160,6 +162,8 @@ people:
     affiliation: "Institute of Robotics, Bulgarian Academy of Sciences"
   - name: "Patrycja Kałamała"
     affiliation: "Jagiellonian University"
+  - name: "Anne Keitel"
+    affiliation: "University of Dundee"
   - name: "Mahesh Khadatare"
     affiliation: "Tech Lead"
   - name: "Jyoti Kirar"
