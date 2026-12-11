@@ -264,7 +264,25 @@
   const renderStats = (data) => {
     if (!statsGrid || !data || !data.charts || !data.charts.length) return;
     const total = data.member_count || 1;
+    // COST countries represented: a headline count, a bar, and one tile per
+    // COST country, filled where EEG101 has members.
+    const renderCountries = (chart) => {
+      const pct = Math.round((chart.represented / (chart.total || 1)) * 100);
+      const tiles = (chart.countries || []).map((c) => c.count
+        ? `<li class="member-stats__country member-stats__country--on"><span>${escapeHTML(c.name)}</span><span class="member-stats__country-count">${c.count.toLocaleString()}</span></li>`
+        : `<li class="member-stats__country"><span>${escapeHTML(c.name)}</span><span class="member-stats__country-count">not yet</span></li>`).join('');
+      return `<div class="member-stats__chart member-stats__chart--wide">
+        <h3 class="member-stats__chart-title">${escapeHTML(chart.title)}</h3>
+        <p class="member-stats__chart-note">${escapeHTML(chart.note)}</p>
+        <p class="member-stats__countries-headline"><strong>${chart.represented}</strong> of ${chart.total} COST countries</p>
+        <div class="member-stats__bar-track" role="img" aria-label="${chart.represented} of ${chart.total} COST countries represented">
+          <div class="member-stats__bar-fill member-stats__bar-fill--gold" data-pct="${pct}"></div>
+        </div>
+        <ul class="member-stats__countries" aria-label="COST countries and number of members">${tiles}</ul>
+      </div>`;
+    };
     statsGrid.innerHTML = data.charts.map((chart) => {
+      if (chart.type === 'countries') return renderCountries(chart);
       const chartTotal = chart.bars.reduce((s, b) => s + b.count, 0) || 1;
       const bars = chart.bars.map((bar, i) => {
         const pct = Math.round((bar.count / chartTotal) * 100);

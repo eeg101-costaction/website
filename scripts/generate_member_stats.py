@@ -52,6 +52,35 @@ YRI_CANDIDATES = [
     "is yri",
 ]
 
+COUNTRY_CANDIDATES = [
+    "country",                    # used by sync_network_map.py too
+    "country of affiliation",
+    "affiliation country",
+    "institution country",
+]
+
+# The COST Full Members and the Cooperating Member (Israel), as in the grants
+# platform (scripts/google-apps-script/grants/Code.gs, COST_MEMBERS). Update
+# both if COST's membership changes.
+COST_COUNTRIES = [
+    "Albania", "Austria", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus",
+    "Czechia", "Denmark", "Estonia", "Finland", "France", "Georgia", "Germany", "Greece", "Hungary",
+    "Iceland", "Ireland", "Israel", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Moldova",
+    "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Serbia",
+    "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Türkiye", "Ukraine", "United Kingdom",
+]
+
+# Other spellings eCOST or members use for the same country.
+COUNTRY_ALIASES = {
+    "czech republic": "Czechia", "turkey": "Türkiye", "turkiye": "Türkiye",
+    "republic of moldova": "Moldova", "moldova, republic of": "Moldova",
+    "republic of north macedonia": "North Macedonia", "macedonia": "North Macedonia",
+    "former yugoslav republic of macedonia": "North Macedonia",
+    "bosnia-herzegovina": "Bosnia and Herzegovina", "bosnia & herzegovina": "Bosnia and Herzegovina",
+    "uk": "United Kingdom", "united kingdom of great britain and northern ireland": "United Kingdom",
+    "the netherlands": "Netherlands",
+}
+
 # Values treated as "Yes / positive" for ITC and YRI boolean columns.
 YES_VALUES = {"y", "yes", "true", "1", "x", "✓", "checked"}
 
@@ -181,6 +210,36 @@ def count_boolean(rows: list[dict[str, str]], col: str, yes_label: str, no_label
     return result
 
 
+def cost_country(value: str) -> str:
+    """The COST country a member's country names, or "" if it is not one."""
+    text = re.sub(r"\s*\([A-Z]{2,3}\)\s*$", "", str(value or "").strip())
+    text = COUNTRY_ALIASES.get(text.lower(), text)
+    by_key = {ascii_key(c): c for c in COST_COUNTRIES}
+    return by_key.get(ascii_key(text), "")
+
+
+def count_cost_countries(rows: list[dict[str, str]], col: str) -> dict[str, Any]:
+    counts = {name: 0 for name in COST_COUNTRIES}
+    for row in rows:
+        name = cost_country(row.get(col, ""))
+        if name:
+            counts[name] += 1
+    represented = sum(1 for n in counts.values() if n)
+    return {
+        "id": "cost_countries",
+        "type": "countries",
+        "title": "COST countries represented",
+        "note": (
+            "Countries of members' institutions, out of the 40 COST Full Members and Israel "
+            "(Cooperating Member). Members elsewhere in the world are not counted here."
+        ),
+        "represented": represented,
+        "total": len(COST_COUNTRIES),
+        "countries": [{"name": name, "count": counts[name]} for name in COST_COUNTRIES],
+        "bars": [],
+    }
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -258,6 +317,16 @@ def generate_stats(input_path: Path, output_path: Path) -> None:
             f"Warning: no YRI column found. Tried: {YRI_CANDIDATES}",
             file=sys.stderr,
         )
+
+    # COST countries represented (shown after the demographic charts)
+    country_col = find_column(headers, COUNTRY_CANDIDATES)
+    if country_col:
+        columns_used["country"] = country_col
+        chart = count_cost_countries(rows, country_col)
+        print(f"Country column: '{country_col}'; {chart['represented']} of {chart['total']} COST countries represented.", flush=True)
+        charts.append(chart)
+    else:
+        print(f"Warning: no country column found. Tried: {COUNTRY_CANDIDATES}", file=sys.stderr)
 
     if not charts:
         print(
