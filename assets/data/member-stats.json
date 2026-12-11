@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T07:57:46+00:00",
+  "generated_at": "2026-12-11T09:34:38+00:00",
   "member_count": 606,
   "columns_used": {
     "gender": "gender",
@@ -60,14 +60,19 @@
     {
       "id": "cost_countries",
       "type": "countries",
-      "title": "COST countries represented",
-      "note": "Countries of members' institutions, out of the 40 COST Full Members and Israel (Cooperating Member). Members elsewhere in the world are not counted here.",
+      "title": "COST Full Member countries represented",
+      "note": "Countries of members' institutions, out of the 41 COST Full Members. Members in COST's Cooperating Member (Israel), its Partner Member (South Africa), Near Neighbour Countries and the rest of the world are not counted here, but you can see them on the map above.",
+      "unit": "COST Full Member countries",
       "represented": 38,
       "total": 41,
       "countries": [
         {
           "name": "Albania",
           "count": 4
+        },
+        {
+          "name": "Armenia",
+          "count": 1
         },
         {
           "name": "Austria",
@@ -136,10 +141,6 @@
         {
           "name": "Ireland",
           "count": 14
-        },
-        {
-          "name": "Israel",
-          "count": 1
         },
         {
           "name": "Italy",
