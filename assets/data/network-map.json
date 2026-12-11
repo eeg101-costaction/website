@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 605,
+  "member_count": 606,
   "site_count": 342,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 65,
-      "member_count": 120
+      "member_count": 121
     },
     {
       "name": "United Kingdom",
@@ -6558,6 +6558,16 @@
       "location_confidence": "geocoded",
       "members": [
         {
+          "name": "Evsen Yetim",
+          "affiliation": "Recep Tayyip Erdoğan University",
+          "working_groups": [
+            "WG2"
+          ],
+          "email": "evsen.yetim [at] erdogan [dot] edu [dot] tr",
+          "homepage": "https://avesis.erdogan.edu.tr/evsen.yetim",
+          "orcid": "0000-0001-9778-4275"
+        },
+        {
           "name": "pelin ismailoglu",
           "affiliation": "Recep Tayyip Erdogan University",
           "working_groups": [
@@ -6570,7 +6580,7 @@
           "orcid": "0000-0002-2631-496X"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
         "WG1",
         "WG2",
