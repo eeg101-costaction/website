@@ -59,13 +59,14 @@ COUNTRY_CANDIDATES = [
     "institution country",
 ]
 
-# The COST Full Members and the Cooperating Member (Israel), as in the grants
-# platform (scripts/google-apps-script/grants/Code.gs, COST_MEMBERS). Update
-# both if COST's membership changes.
+# The 41 COST Full Members, as listed at https://www.cost.eu/about/members/
+# (checked December 2026). The Cooperating Member (Israel), the Partner Member
+# (South Africa) and Near Neighbour Countries are deliberately not included:
+# members there show on the map instead. Update this if COST's membership changes.
 COST_COUNTRIES = [
-    "Albania", "Austria", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus",
+    "Albania", "Armenia", "Austria", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus",
     "Czechia", "Denmark", "Estonia", "Finland", "France", "Georgia", "Germany", "Greece", "Hungary",
-    "Iceland", "Ireland", "Israel", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Moldova",
+    "Iceland", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Moldova",
     "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Serbia",
     "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Türkiye", "Ukraine", "United Kingdom",
 ]
@@ -228,11 +229,14 @@ def count_cost_countries(rows: list[dict[str, str]], col: str) -> dict[str, Any]
     return {
         "id": "cost_countries",
         "type": "countries",
-        "title": "COST countries represented",
+        "title": "COST Full Member countries represented",
         "note": (
-            "Countries of members' institutions, out of the 40 COST Full Members and Israel "
-            "(Cooperating Member). Members elsewhere in the world are not counted here."
+            f"Countries of members' institutions, out of the {len(COST_COUNTRIES)} COST Full Members. "
+            "Members in COST's Cooperating Member (Israel), its Partner Member (South Africa), "
+            "Near Neighbour Countries and the rest of the world are not counted here, "
+            "but you can see them on the map above."
         ),
+        "unit": "COST Full Member countries",
         "represented": represented,
         "total": len(COST_COUNTRIES),
         "countries": [{"name": name, "count": counts[name]} for name in COST_COUNTRIES],

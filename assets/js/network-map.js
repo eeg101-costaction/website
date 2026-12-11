@@ -274,8 +274,8 @@
       return `<div class="member-stats__chart member-stats__chart--wide">
         <h3 class="member-stats__chart-title">${escapeHTML(chart.title)}</h3>
         <p class="member-stats__chart-note">${escapeHTML(chart.note)}</p>
-        <p class="member-stats__countries-headline"><strong>${chart.represented}</strong> of ${chart.total} COST countries</p>
-        <div class="member-stats__bar-track" role="img" aria-label="${chart.represented} of ${chart.total} COST countries represented">
+        <p class="member-stats__countries-headline"><strong>${chart.represented}</strong> of ${chart.total} ${escapeHTML(chart.unit || 'COST countries')}</p>
+        <div class="member-stats__bar-track" role="img" aria-label="${chart.represented} of ${chart.total} ${escapeHTML(chart.unit || 'COST countries')} represented">
           <div class="member-stats__bar-fill member-stats__bar-fill--gold" data-pct="${pct}"></div>
         </div>
         <ul class="member-stats__countries" aria-label="COST countries and number of members">${tiles}</ul>

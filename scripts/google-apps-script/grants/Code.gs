@@ -222,13 +222,13 @@ const budgetFor = (s, attendance) => s.budgetOnline && attendance === 'Online' ?
 
 // Inclusiveness Target Countries, as defined by COST. Check against
 // https://www.cost.eu/about/members/ when a new call opens.
-const ITC_COUNTRIES = ['Albania', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Estonia', 'Georgia', 'Greece', 'Hungary', 'Latvia', 'Lithuania', 'Malta', 'Moldova', 'Montenegro', 'North Macedonia', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Türkiye', 'Ukraine'];
+const ITC_COUNTRIES = ['Albania', 'Armenia', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Estonia', 'Georgia', 'Greece', 'Hungary', 'Latvia', 'Lithuania', 'Malta', 'Moldova', 'Montenegro', 'North Macedonia', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Türkiye', 'Ukraine'];
 // COST Full and Cooperating Members, and Near Neighbour Countries. People at
 // institutions there can receive grants (Annotated Rules, Article 6.4); others
 // normally cannot, so their applications are flagged for reviewers. ITC
 // Conference Grants are limited to ITCs and Near Neighbour Countries.
-const COST_MEMBERS = ['Albania', 'Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Georgia', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Israel', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Türkiye', 'Ukraine', 'United Kingdom'];
-const NNC_COUNTRIES = ['Algeria', 'Armenia', 'Azerbaijan', 'Egypt', 'Faroe Islands', 'Kosovo', 'Lebanon', 'Libya', 'Morocco', 'Palestine', 'Syria', 'Tunisia'];
+const COST_MEMBERS = ['Albania', 'Armenia', 'Austria', 'Belgium', 'Bosnia and Herzegovina', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Georgia', 'Germany', 'Greece', 'Hungary', 'Iceland', 'Ireland', 'Israel', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Moldova', 'Montenegro', 'Netherlands', 'North Macedonia', 'Norway', 'Poland', 'Portugal', 'Romania', 'Serbia', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Switzerland', 'Türkiye', 'Ukraine', 'United Kingdom'];
+const NNC_COUNTRIES = ['Algeria', 'Azerbaijan', 'Egypt', 'Faroe Islands', 'Kosovo', 'Lebanon', 'Libya', 'Morocco', 'Palestine', 'Syria', 'Tunisia'];
 
 // What reviewers score, each from 1 (poor) to 5 (excellent).
 const CRITERIA = [
