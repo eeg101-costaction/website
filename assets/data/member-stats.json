@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-11T07:54:29+00:00",
+  "generated_at": "2026-12-11T07:57:46+00:00",
   "member_count": 606,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
-    "yri": "young researcher"
+    "yri": "young researcher",
+    "country": "country"
   },
   "charts": [
     {
@@ -55,6 +56,181 @@
           "count": 204
         }
       ]
+    },
+    {
+      "id": "cost_countries",
+      "type": "countries",
+      "title": "COST countries represented",
+      "note": "Countries of members' institutions, out of the 40 COST Full Members and Israel (Cooperating Member). Members elsewhere in the world are not counted here.",
+      "represented": 38,
+      "total": 41,
+      "countries": [
+        {
+          "name": "Albania",
+          "count": 4
+        },
+        {
+          "name": "Austria",
+          "count": 1
+        },
+        {
+          "name": "Belgium",
+          "count": 7
+        },
+        {
+          "name": "Bosnia and Herzegovina",
+          "count": 2
+        },
+        {
+          "name": "Bulgaria",
+          "count": 4
+        },
+        {
+          "name": "Croatia",
+          "count": 2
+        },
+        {
+          "name": "Cyprus",
+          "count": 2
+        },
+        {
+          "name": "Czechia",
+          "count": 3
+        },
+        {
+          "name": "Denmark",
+          "count": 3
+        },
+        {
+          "name": "Estonia",
+          "count": 6
+        },
+        {
+          "name": "Finland",
+          "count": 1
+        },
+        {
+          "name": "France",
+          "count": 36
+        },
+        {
+          "name": "Georgia",
+          "count": 0
+        },
+        {
+          "name": "Germany",
+          "count": 54
+        },
+        {
+          "name": "Greece",
+          "count": 15
+        },
+        {
+          "name": "Hungary",
+          "count": 7
+        },
+        {
+          "name": "Iceland",
+          "count": 2
+        },
+        {
+          "name": "Ireland",
+          "count": 14
+        },
+        {
+          "name": "Israel",
+          "count": 1
+        },
+        {
+          "name": "Italy",
+          "count": 36
+        },
+        {
+          "name": "Latvia",
+          "count": 1
+        },
+        {
+          "name": "Lithuania",
+          "count": 7
+        },
+        {
+          "name": "Luxembourg",
+          "count": 1
+        },
+        {
+          "name": "Malta",
+          "count": 6
+        },
+        {
+          "name": "Moldova",
+          "count": 0
+        },
+        {
+          "name": "Montenegro",
+          "count": 1
+        },
+        {
+          "name": "Netherlands",
+          "count": 23
+        },
+        {
+          "name": "North Macedonia",
+          "count": 3
+        },
+        {
+          "name": "Norway",
+          "count": 8
+        },
+        {
+          "name": "Poland",
+          "count": 14
+        },
+        {
+          "name": "Portugal",
+          "count": 26
+        },
+        {
+          "name": "Romania",
+          "count": 9
+        },
+        {
+          "name": "Serbia",
+          "count": 16
+        },
+        {
+          "name": "Slovakia",
+          "count": 2
+        },
+        {
+          "name": "Slovenia",
+          "count": 2
+        },
+        {
+          "name": "Spain",
+          "count": 35
+        },
+        {
+          "name": "Sweden",
+          "count": 4
+        },
+        {
+          "name": "Switzerland",
+          "count": 13
+        },
+        {
+          "name": "Türkiye",
+          "count": 121
+        },
+        {
+          "name": "Ukraine",
+          "count": 0
+        },
+        {
+          "name": "United Kingdom",
+          "count": 57
+        }
+      ],
+      "bars": []
     }
   ]
 }
