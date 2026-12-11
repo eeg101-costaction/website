@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-10"
+generated: "2026-12-11"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 219
-public_count: 176
+total: 221
+public_count: 177
 
 people:
   - name: "Enes Abanoz"
@@ -96,6 +96,8 @@ people:
     affiliation: "İzmir Katip Celebi University"
   - name: "Benedikt Ehinger"
     affiliation: "University of Stuttgart"
+  - name: "Hala Elhabashy"
+    affiliation: "Cairo University"
   - name: "Dalia Elnady"
     affiliation: "Beni-Suef university"
   - name: "server göksel eraldemir"
