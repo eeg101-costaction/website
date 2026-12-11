@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T09:35:19+00:00",
+  "generated_at": "2026-12-11T21:59:43+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 16,
+  "pending_count": 17,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -195,6 +195,17 @@
       "email": "dr.ameti1991 [at] gmail [dot] com",
       "homepage": "",
       "orcid": ""
+    },
+    {
+      "name": "Mathias Andersen",
+      "affiliation": "Copenhagen University Hospital Amager Hvidovre",
+      "country": "Denmark",
+      "working_groups": [
+        "WG2"
+      ],
+      "email": "ma.mathiasandersen [at] gmail [dot] com",
+      "homepage": "",
+      "orcid": "0009-0003-2513-5251"
     }
   ]
 }

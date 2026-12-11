@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 606,
+  "member_count": 608,
   "site_count": 342,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 65,
-      "member_count": 121
+      "member_count": 122
     },
     {
       "name": "United Kingdom",
@@ -4737,6 +4737,18 @@
           "orcid": "0000-0002-7016-5201"
         },
         {
+          "name": "Osman Kerem Ates",
+          "affiliation": "Karadeniz Teknik Universitesi",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "osmankeremates [at] ktu [dot] edu [dot] tr",
+          "homepage": "https://avesis.ktu.edu.tr/osmankeremates",
+          "orcid": "0000-0002-8011-9655"
+        },
+        {
           "name": "Umran BAHADIR",
           "affiliation": "Karadeniz Teknik Universitesi",
           "working_groups": [
@@ -4761,7 +4773,7 @@
           "orcid": "0000-0002-1177-8518"
         }
       ],
-      "member_count": 12,
+      "member_count": 13,
       "working_groups": [
         "WG1",
         "WG2",
@@ -9735,7 +9747,7 @@
       "location_confidence": "high",
       "members": [
         {
-          "name": "Aylin Toplu",
+          "name": "Aylin Toplu Hocaoğlu",
           "affiliation": "Sağlık Bilimleri Üniversitesi",
           "working_groups": [
             "WG1",
