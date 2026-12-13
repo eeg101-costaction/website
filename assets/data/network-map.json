@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 608,
+  "member_count": 609,
   "site_count": 342,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 65,
-      "member_count": 122
+      "member_count": 123
     },
     {
       "name": "United Kingdom",
@@ -7288,6 +7288,17 @@
           "orcid": "0009-0006-9678-2730"
         },
         {
+          "name": "Ozge Cekirge",
+          "affiliation": "Tarsus University",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "ozgecekirge [at] tarsus [dot] edu [dot] tr",
+          "homepage": "https://abs.tarsus.edu.tr/ozgecekirge",
+          "orcid": ""
+        },
+        {
           "name": "Veysel Alcan",
           "affiliation": "Tarsus University",
           "working_groups": [
@@ -7300,7 +7311,7 @@
           "orcid": "0000-0002-7786-8591"
         }
       ],
-      "member_count": 3,
+      "member_count": 4,
       "working_groups": [
         "WG1",
         "WG2",
