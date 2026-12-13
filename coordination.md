@@ -51,6 +51,12 @@ EEG101 operates through a **Management Committee (MC)** comprising representativ
 
 ---
 
+## Conflicts of interest
+
+People who make or influence EEG101 decisions, including the Core Group, Working Group leaders, Management Committee members, grant reviewers and event organisers, declare any interests that could affect their judgement. See the <a href="{{ '/conflicts-of-interest/' | relative_url }}">Conflicts of interest page</a> for the public register and the declaration form.
+
+---
+
 ## Code of Conduct
 
 EEG101 is committed to a respectful, inclusive, and scientifically rigorous community. Our full <a href="{{ '/code-of-conduct/' | relative_url }}">Code of Conduct</a> applies to all EEG101 spaces — including mailing lists, in-person and online events, working group meetings, and collaborative projects.

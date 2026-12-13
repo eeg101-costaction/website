@@ -432,6 +432,7 @@ Each page on the site corresponds to a Markdown (`.md`) or HTML (`.html`) file i
 | Grants | `grants.md` | Pulls from `_data/grants.yml` |
 | Events | `events.md` | Merges `_events/` (one file per event) and `_data/news.yml` |
 | Calendar | `calendar.md` | Pulls from `_events/` and `_dates/` (other calendar dates); multi-day events fill their whole span. Also shows the EEG101 Google Calendar, read live from Google; see `docs/internal-calendar.md` |
+| Conflicts of interest | `conflicts-of-interest.md` | Public register and declaration form, served by `scripts/google-apps-script/coi-register.gs` (options in `_data/coi.yml`); see `docs/coi-register.md` |
 | Spotlight | `spotlight.html` | Pulls from `_spotlights/`; each page is laid out by `_layouts/spotlight.html` |
 | Resources | `resources.md` | Plain Markdown with resource cards |
 | Library | `library.md` | Renders `_data/library_index.yml`, generated from `_data/library.yml` and the Zotero catalogue by `scripts/build_library.py` |

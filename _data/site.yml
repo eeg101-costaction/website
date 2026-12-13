@@ -61,6 +61,12 @@ grants_application_endpoint: "https://script.google.com/macros/s/AKfycbyKwBLl5oW
 # properties as TURNSTILE_SECRET. See docs/grants-platform.md.
 grants_turnstile_site_key: "0x4AAAAAAF8qTXZRvUiwQFHE"
 
+# The conflicts of interest register: the /exec URL of
+# scripts/google-apps-script/coi-register.gs (Execute as: Me, access: Anyone).
+# Public, not a secret. While empty, /conflicts-of-interest/ says the form opens
+# soon. It reuses grants_turnstile_site_key for its robot check. See docs/coi-register.md.
+coi_register_endpoint: ""
+
 # The EEG101 Google Calendar feed, deployed from scripts/google-apps-script/internal-calendar.gs.
 # Its events (title, dates, times, location) show publicly on the Calendar page.
 # Leave empty to show the website's own events only. The calendar ID lives in

@@ -1,0 +1,31 @@
+# Options on the conflicts of interest form (/conflicts-of-interest/).
+# Keep these exactly in step with COI_ROLES, COI_INTEREST_TYPES and COI_HANDLING in
+# scripts/google-apps-script/coi-register.gs: the script rejects any other value.
+
+roles:
+  - Action Chair
+  - Vice Chair
+  - Core Group member
+  - Grant Awarding Coordinator
+  - Science Communication Coordinator
+  - Working Group leader or vice-leader
+  - Management Committee member or substitute
+  - Grant reviewer or grants committee member
+  - Event organiser
+  - Working Group member
+  - Other
+
+interest_types:
+  - Employment or appointment
+  - Consultancy, advisory board or paid speaking
+  - Shares, equity or other financial interest in a company
+  - Research funding, equipment or in-kind support from a company
+  - Patents, licences or royalties
+  - Leadership or editorial role in another organisation, journal or project
+  - Close personal or professional relationship
+  - Other
+
+handling:
+  - I will not take part in this decision or activity
+  - I would like to take part, if the Chair or Vice Chair agrees
+  - "I am not sure: please advise me"
