@@ -3466,3 +3466,5 @@ textarea.cf-input { resize: vertical; min-height: 4.5rem; }
 @media (max-width: 575.98px) {
   .coi-form .cf-form-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.coi-sources { font-family: var(--font-ui); font-size: 0.85rem; color: var(--color-text-muted); }
+.coi-form [hidden] { display: none !important; }

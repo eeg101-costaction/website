@@ -106,21 +106,46 @@ test('a newer declaration without publish removes the person at once', () => {
   assert.deepStrictEqual(feed(g).entries, []);
 });
 
-test('relationships are published by type only', () => {
+test('relationships with other people are published by type only', () => {
   const g = load();
-  post(g, base({ interests: [{ type: 'Close personal or professional relationship', organisation: 'Jo Bloggs', description: 'My partner' }] }));
+  const kinds = [
+    'Close family or personal relationship (relative, spouse, partner, close friend)',
+    'Professional dependence, now, recently or soon (for example supervisor, student or line manager)',
+    'Working in the same research unit as another EEG101 participant, now or soon',
+    'Close cooperation, for example joint publications or grants',
+    'Professional competition'];
+  post(g, base({ interests: kinds.map((t, i) => ({ type: t, organisation: 'Jo Bloggs ' + i, description: 'Secret detail ' + i })).concat([{ type: 'Patents, licences or royalties', organisation: 'Uni', description: 'Dry electrode patent' }]) }));
   tickRow(g, 1);
-  const text = JSON.stringify(feed(g));
-  assert.ok(!/Jo Bloggs|partner/.test(text), text);
+  const e = feed(g).entries[0];
+  const text = JSON.stringify(e);
+  assert.ok(!/Jo Bloggs|Secret detail/.test(text), text);
+  assert.strictEqual(e.interests.length, 6); assert.match(text, /Dry electrode patent/);
+});
+
+test('a report about someone else is saved, never published, and needs who and what', () => {
+  const g = load(); g.props.COI_NOTIFY = 'chair@example.org';
+  const r = post(g, base({ kind: 'report', interests: [], person: 'Sam Smith', decision: 'Grant call 2027', conflict: 'Sam reviewed their partner', conflict_types: [] }));
+  assert.strictEqual(r.ok, true, r.error); assert.match(r.message, /in confidence/);
+  const row = g.sheet().rows[1];
+  assert.strictEqual(row[col(g, 'Kind of declaration')], 'Report about someone else');
+  assert.strictEqual(row[col(g, 'Person concerned')], 'Sam Smith');
+  assert.strictEqual(row[col(g, 'Proposed handling')], '');
+  tickRow(g, 1); assert.deepStrictEqual(feed(g).entries, []);
+  assert.match(g.mail[0].subject, /report of a possible conflict/); assert.match(g.mail[1].htmlBody, /Management Committee/);
+  assert.match(post(g, base({ kind: 'report', interests: [], decision: 'x', conflict: 'y' })).error, /who the possible conflict involves/);
+  assert.match(post(g, base({ kind: 'report', interests: [], person: 'Sam', decision: 'x', conflict: 'y', accurate: false })).error, /good faith/);
 });
 
 test('specific declarations are never published', () => {
   const g = load();
-  const r = post(g, base({ kind: 'specific', interests: [], decision: 'STSM call 2027', conflict: 'My student applied', handling: 'I will not take part in this decision or activity' }));
+  const r = post(g, base({ kind: 'specific', interests: [], decision: 'STSM call 2027', conflict: 'My student applied', handling: 'I will not take part in this decision or activity',
+    conflict_types: ['Professional dependence on someone involved, now, recently or soon (for example supervisor, student or line manager)', 'Not a real type'] }));
   assert.strictEqual(r.ok, true, r.error);
   tickRow(g, 1);
   assert.deepStrictEqual(feed(g).entries, []);
   assert.match(g.sheet().rows[1][col(g, 'Publish on register')], /never published/);
+  assert.strictEqual(g.sheet().rows[1][col(g, 'Type of conflict')], 'Professional dependence on someone involved, now, recently or soon (for example supervisor, student or line manager)');
+  assert.match(g.mail[0].htmlBody, /do not take part/);
 });
 
 test('nothing to declare', () => {
@@ -139,7 +164,10 @@ test('validation', () => {
   bad({ nothing: true }, /one or the other/);
   bad({ interests: [] }, /at least one interest/);
   bad({ interests: [{ type: 'Bribes', organisation: 'x', description: 'y' }] }, /type of interest/);
-  bad({ kind: 'specific', decision: 'x', conflict: 'y', handling: 'whatever' }, /propose/);
+  const types = ['Professional competition with someone involved'];
+  bad({ kind: 'specific', decision: 'x', conflict: 'y', handling: 'whatever', conflict_types: types }, /propose/);
+  bad({ kind: 'specific', decision: 'x', conflict: 'y', handling: 'I will not take part in this decision or activity' }, /describes the conflict/);
+  bad({ kind: 'nonsense' }, /what kind/);
   bad({ accurate: false }, /complete and accurate/);
   bad({ privacy: false }, /privacy/);
   bad({ started: Date.now() }, /check your answers/);

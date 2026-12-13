@@ -1,31 +1,51 @@
 # Options on the conflicts of interest form (/conflicts-of-interest/).
-# Keep these exactly in step with COI_ROLES, COI_INTEREST_TYPES and COI_HANDLING in
-# scripts/google-apps-script/coi-register.gs: the script rejects any other value.
+# Keep these exactly in step with COI_ROLES, COI_INTEREST_TYPES, COI_CONFLICT_TYPES
+# and COI_HANDLING in scripts/google-apps-script/coi-register.gs: the script
+# rejects any other value. conflict_types are the situations COST lists in the
+# Rules and Principles for COST Activities (level A, COST 088/21 v2.0, 5.1).
 
 roles:
-  - Action Chair
-  - Vice Chair
-  - Core Group member
-  - Grant Awarding Coordinator
-  - Science Communication Coordinator
-  - Working Group leader or vice-leader
-  - Management Committee member or substitute
-  - Grant reviewer or grants committee member
-  - Event organiser
-  - Working Group member
-  - Other
+  - "Action Chair"
+  - "Vice Chair"
+  - "Grant Holder Scientific Representative"
+  - "Grant Awarding Coordinator"
+  - "Science Communication Coordinator"
+  - "Working Group leader or co-leader"
+  - "Core Group member"
+  - "Management Committee member, substitute or observer"
+  - "Other leadership role (for example Training School, Industry Engagement, EDIA or Community Engagement Lead)"
+  - "Grant evaluation committee member or grant reviewer"
+  - "Event or Training School organiser"
+  - "Grant Holder institution staff"
+  - "Working Group member"
+  - "Other"
 
 interest_types:
-  - Employment or appointment
-  - Consultancy, advisory board or paid speaking
-  - Shares, equity or other financial interest in a company
-  - Research funding, equipment or in-kind support from a company
-  - Patents, licences or royalties
-  - Leadership or editorial role in another organisation, journal or project
-  - Close personal or professional relationship
-  - Other
+  - "Employment or appointment"
+  - "Consultancy, advisory board or paid speaking"
+  - "Shares, equity or other financial interest in a company"
+  - "Research funding, equipment or in-kind support from a company"
+  - "Patents, licences or royalties"
+  - "Leadership or editorial role in another organisation, journal or project"
+  - "Close family or personal relationship (relative, spouse, partner, close friend)"
+  - "Professional dependence, now, recently or soon (for example supervisor, student or line manager)"
+  - "Working in the same research unit as another EEG101 participant, now or soon"
+  - "Close cooperation, for example joint publications or grants"
+  - "Professional competition"
+  - "Other, including any other reason my judgement could be biased"
+
+conflict_types:
+  - "I am an applicant or participant in the same procedure (for example, I applied to the same grant call)"
+  - "I work, or will work, in the same research unit as someone involved"
+  - "Close family or personal relationship with someone involved (relative, spouse, partner, close friend)"
+  - "Professional dependence on someone involved, now, recently or soon (for example supervisor, student or line manager)"
+  - "Professional competition with someone involved"
+  - "Close cooperation with someone involved, for example joint publications"
+  - "I could benefit directly or indirectly"
+  - "A financial or commercial interest"
+  - "Another reason I may not be impartial"
 
 handling:
-  - I will not take part in this decision or activity
-  - I would like to take part, if the Chair or Vice Chair agrees
+  - "I will not take part in this decision or activity"
+  - "I would like to take part: please decide whether this is a conflict"
   - "I am not sure: please advise me"

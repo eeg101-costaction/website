@@ -13,50 +13,76 @@ permalink: /conflicts-of-interest/
 {%- assign endpoint = site.data.site.coi_register_endpoint -%}
 {%- assign captcha = site.data.site.grants_turnstile_site_key -%}
 
-EEG101 makes decisions about grants, events, appointments, publications and how COST funds are spent. To keep those decisions fair and open, we ask the people who make or influence them to declare any interests that could affect, or could be seen to affect, their judgement.
+EEG101 makes decisions about grants, events, appointments, publications and how COST funds are spent. To keep those decisions fair and open, everyone involved in EEG101's activities declares any interests that could affect, or could be seen to affect, their judgement. This register follows the COST rules on conflicts of interests, which apply to every COST Action through its Grant Agreement.
 
-Declaring an interest is not an accusation, and most interests need no action at all. It simply means the right people know, so that decisions can be made openly.
+COST defines a conflict of interests as a situation where "any person involved in the conduct of a COST activity or susceptible to influence it has, directly or indirectly, a financial, economic, or other personal interest, which might compromise or be perceived to compromise their impartiality and independence".
+
+Declaring an interest is not an accusation, and most interests need no action at all. It means the right people know, so that decisions can be made openly.
 
 <div class="row g-4 coi-intro">
 <div class="col-12 col-lg-6" markdown="1">
 
 ## Who should declare
 
-- The Action Chair, Vice Chair and Core Group
-- Working Group leaders and vice-leaders
-- Management Committee members and substitutes
-- Grant reviewers and grants committee members, for each call
-- Event organisers who choose speakers or spend Action funds
+Under the COST rules, anyone involved in an EEG101 activity who has a conflict must declare it. We ask these people to send a standing declaration as well:
 
-Any other member is welcome to declare too.
+- The Action Chair, Vice Chair and Grant Holder Scientific Representative
+- The Grant Awarding and Science Communication Coordinators, and other leads
+- Working Group leaders and co-leaders, and the Core Group
+- Management Committee members, substitutes and observers
+- Grant evaluation committee members and grant reviewers
+- Event and Training School organisers
+- Grant Holder institution staff who manage EEG101 funds
 
 ## When
 
 - When you take on a role in EEG101
 - At least once a year, and whenever something changes
-- Before a specific decision or activity where you have a conflict, for example a grant application from your own student
+- As soon as you become aware of a conflict with a specific decision or activity, and before you take part in it
+
+## If someone else has a conflict
+
+The COST rules say that if someone does not declare a conflict, anyone who knows about it must disclose it. You can report it with the form below. Reports are handled in confidence. The person concerned is given the chance to respond before anything is decided.
 
 </div>
 <div class="col-12 col-lg-6" markdown="1">
 
 ## What to declare
 
-- Working for, or advising, a company that makes EEG hardware, software or services
-- Paid consultancy, advisory board membership or paid speaking
-- Shares or other financial interests in such a company
-- Research funding, equipment or in-kind support from a company
-- Patents, licences or royalties related to EEG
-- Leadership or editorial roles in other organisations, journals or projects that overlap with EEG101
-- A close personal or professional relationship with someone affected by a decision: a partner or family member, your own student or supervisor, or a current close collaborator
+**Financial and professional interests**, such as:
 
-If a reasonable person might think it could affect your judgement, declare it.
+- working for, or advising, a company that makes EEG hardware, software or services
+- paid consultancy, advisory board membership or paid speaking
+- shares or other financial interests in such a company
+- research funding, equipment or in-kind support from a company
+- patents, licences or royalties related to EEG
+- leadership or editorial roles in other organisations, journals or projects that overlap with EEG101
+
+**Relationships with someone affected by a decision**, as listed in the COST rules:
+
+- you are taking part in the same procedure, for example you applied to the same grant call you are reviewing
+- you work, or will work, in the same research unit
+- a close family or personal relationship: relative, spouse, partner or close friend
+- professional dependence, now, recently or soon: for example supervisor, student or line manager
+- professional competition
+- close cooperation, for example joint publications
+
+**Anything else** that means you could benefit directly or indirectly, or could not be impartial.
+
+If in doubt, declare it. You can also ask the Chair or Vice Chair, or EEG101's COST Scientific Officer, for advice.
 
 </div>
 </div>
 
 ## What happens next
 
-The Chair or Vice Chair reads each declaration. For a specific decision, they agree with you how it is handled: usually you step aside from that decision, or you take part with the interest noted. Standing declarations can be shown on the public register below if you choose; declarations about a specific decision are never published. If you have a concern about someone's undeclared conflict, contact the [Action Chair or Vice Chair]({{ '/coordination/' | relative_url }}) in confidence, as set out in our [Code of Conduct]({{ '/code-of-conduct/' | relative_url }}).
+The Chair or Vice Chair reads each declaration, and handles anything that concerns the other. If a conflict with a specific decision is clear, the person steps aside and this is recorded. If whether a conflict exists needs deciding, the Management Committee decides, as the COST rules require. The person concerned can explain their interest first, but takes no part in that discussion, and the Management Committee's decision is final.
+
+A person with a confirmed conflict takes no part in that decision or activity. Any scores or recommendations they have already given are set aside. If a conflict comes to light after a decision, the Management Committee assesses its impact and takes steps to put it right, or records why none are needed. Conflicts are recorded in the meeting minutes and reported to the COST Administration. Under the COST rules, failing to declare a conflict is a gross breach of the rules for COST Actions, and taking part in a decision despite a confirmed conflict makes that decision invalid.
+
+Standing declarations can be shown on the public register below, if you choose. Declarations about a specific decision, and reports, are never published. Concerns about conduct more generally are covered by our [Code of Conduct]({{ '/code-of-conduct/' | relative_url }}).
+
+<p class="coi-sources">Sources: COST <a href="https://www.cost.eu/funding/documents-guidelines/" target="_blank" rel="noopener">Rules and Principles for COST Activities</a> (level A, COST 088/21, version 2.0, Article 5) and <a href="https://cost.eu/Annotated_Rules_for_COST_Actions_C" target="_blank" rel="noopener">Annotated Rules for COST Actions</a> (level C, COST 094/21, version 4.0, part II and III.2.7).</p>
 
 {::nomarkdown}
 <h2 id="register">The public register</h2>
@@ -110,6 +136,7 @@ The Chair or Vice Chair reads each declaration. For a specific decision, they ag
       <legend>What kind of declaration is this? <span class="cf-required" aria-hidden="true">*</span></legend>
       <label class="cf-consent"><input type="radio" name="kind" value="standing" required><span><strong>Standing declaration</strong>: all your current interests that relate to EEG101 (when you take on a role, once a year, or when something changes)</span></label>
       <label class="cf-consent"><input type="radio" name="kind" value="specific" required><span><strong>Specific decision or activity</strong>: a conflict about one decision, for example a grant application, an appointment or a speaker invitation</span></label>
+      <label class="cf-consent"><input type="radio" name="kind" value="report" required><span><strong>Report about someone else</strong>: a possible conflict that someone else has not declared. Handled in confidence</span></label>
     </fieldset>
   </div>
 
@@ -119,34 +146,46 @@ The Chair or Vice Chair reads each declaration. For a specific decision, they ag
     <div id="coiInterests"></div>
     <button type="button" class="btn btn-outline-primary btn-sm" id="coiAdd">Add another interest</button>
     <div class="coi-publish">
-      <label class="cf-consent"><input type="checkbox" name="publish" id="coiPublish"><span>Publish this declaration on the public register: my name, institution, EEG101 roles and the interests above (or that I have nothing to declare). Email addresses are never shown, and for a relationship only its type is shown.</span></label>
+      <label class="cf-consent"><input type="checkbox" name="publish" id="coiPublish"><span>Publish this declaration on the public register: my name, institution, EEG101 roles and the interests above (or that I have nothing to declare). Email addresses are never shown, and for relationships with other people only the type is shown.</span></label>
       <p class="cf-field__help">People in leadership roles are encouraged to publish. You can withdraw it at any time by sending a new declaration without this box ticked.</p>
     </div>
   </div>
 
   <div id="coiSpecific" class="coi-section" hidden>
-    <h3>The decision or activity</h3>
+    <h3 id="coiSpecificTitle">The decision or activity</h3>
     <div class="cf-form-grid">
+      <div class="cf-field cf-field--wide" id="coiPersonWrap" hidden>
+        <label for="coi-person">Who does the possible conflict involve? <span class="cf-required" aria-hidden="true">*</span></label>
+        <input id="coi-person" name="person" class="cf-input cf-data" maxlength="200">
+      </div>
       <div class="cf-field cf-field--wide">
         <label for="coi-decision">What decision or activity is it about? <span class="cf-required" aria-hidden="true">*</span></label>
         <textarea id="coi-decision" name="decision" class="cf-input cf-data" rows="2" maxlength="1500" placeholder="For example: reviewing applications in the 2027 STSM call"></textarea>
       </div>
+      <fieldset class="cf-field cf-field--wide coi-fieldset">
+        <legend>Which of these describe it? <span class="cf-required" aria-hidden="true" id="coiTypesRequired">*</span><span class="cf-optional" id="coiTypesOptional" hidden>optional</span></legend>
+        <p class="cf-field__help" id="coiTypesHint" hidden>Read "I" as the person concerned.</p>
+        {% for t in site.data.coi.conflict_types %}
+        <label class="cf-consent"><input type="checkbox" name="conflict_types" value="{{ t }}"><span>{{ t }}</span></label>
+        {% endfor %}
+      </fieldset>
       <div class="cf-field cf-field--wide">
-        <label for="coi-conflict">What is the conflict? <span class="cf-required" aria-hidden="true">*</span></label>
+        <label for="coi-conflict" id="coiConflictLabel">What is the conflict? <span class="cf-required" aria-hidden="true">*</span></label>
         <textarea id="coi-conflict" name="conflict" class="cf-input cf-data" rows="3" maxlength="1500" placeholder="For example: one applicant is my PhD student"></textarea>
         <p class="cf-field__help">Held privately by the Chair and Vice Chair. Never published.</p>
       </div>
-      <fieldset class="cf-field cf-field--wide coi-fieldset">
+      <fieldset class="cf-field cf-field--wide coi-fieldset" id="coiHandling">
         <legend>What do you propose? <span class="cf-required" aria-hidden="true">*</span></legend>
         {% for option in site.data.coi.handling %}
         <label class="cf-consent"><input type="radio" name="handling" value="{{ option }}"><span>{{ option }}</span></label>
         {% endfor %}
+        <p class="cf-field__help">Until you hear back, please do not take part in the decision or activity.</p>
       </fieldset>
     </div>
   </div>
 
   <div class="coi-confirm">
-    <label class="cf-consent"><input type="checkbox" name="accurate" required><span>This declaration is complete and accurate to the best of my knowledge, and I will update it if anything changes.</span></label>
+    <label class="cf-consent" id="coiAccurate"><input type="checkbox" name="accurate" required><span data-declare>This declaration is complete and accurate to the best of my knowledge. I will declare any new conflict as soon as I become aware of it, and take no part in an EEG101 decision or activity where I may have a conflict until it has been handled. I will keep confidential anything I learn in an EEG101 evaluation or decision.</span><span data-report hidden>I am making this report in good faith, and it is accurate to the best of my knowledge. I will keep it confidential.</span></label>
     <label class="cf-consent"><input type="checkbox" name="privacy" required><span>I consent to EEG101 keeping these details to manage conflicts of interest, as described in the <a href="{{ '/privacy/' | relative_url }}#conflicts-of-interest">privacy notice</a>.</span></label>
   </div>
 

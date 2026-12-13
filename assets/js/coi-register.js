@@ -112,8 +112,21 @@
   }
 
   function update() {
-    standing.hidden = kind() !== 'standing';
-    specific.hidden = kind() !== 'specific';
+    var k = kind();
+    standing.hidden = k !== 'standing';
+    specific.hidden = k !== 'specific' && k !== 'report';
+    // The same section serves a declaration about a decision and a report about someone else.
+    document.getElementById('coiSpecificTitle').textContent = k === 'report' ? 'The possible conflict' : 'The decision or activity';
+    document.getElementById('coiPersonWrap').hidden = k !== 'report';
+    document.getElementById('coiHandling').hidden = k !== 'specific';
+    document.getElementById('coiTypesRequired').hidden = k === 'report';
+    document.getElementById('coiTypesOptional').hidden = k !== 'report';
+    document.getElementById('coiTypesHint').hidden = k !== 'report';
+    var conflictLabel = document.getElementById('coiConflictLabel');
+    conflictLabel.firstChild.textContent = k === 'report' ? 'What do you know? ' : 'What is the conflict? ';
+    document.getElementById('coi-conflict').placeholder = k === 'report' ? 'What you know, and how you know it' : 'For example: one applicant is my PhD student';
+    document.querySelector('#coiAccurate [data-declare]').hidden = k === 'report';
+    document.querySelector('#coiAccurate [data-report]').hidden = k !== 'report';
     interests.hidden = addButton.hidden = nothing.checked;
     if (!nothing.checked && !interests.children.length) addInterest();
     roleOther.hidden = !form.querySelector('input[name="roles"][value="Other"]').checked;
@@ -144,9 +157,13 @@
     if (kind() === 'standing' && !nothing.checked) {
       interests.querySelectorAll('[data-k="type"], [data-k="organisation"], [data-k="description"]').forEach(function (f) { need(f, !!f.value.trim()); });
     }
-    if (kind() === 'specific') {
+    if (kind() === 'specific' || kind() === 'report') {
       need(document.getElementById('coi-decision'), !!document.getElementById('coi-decision').value.trim());
       need(document.getElementById('coi-conflict'), !!document.getElementById('coi-conflict').value.trim());
+    }
+    if (kind() === 'report') need(document.getElementById('coi-person'), !!document.getElementById('coi-person').value.trim());
+    if (kind() === 'specific') {
+      need(form.querySelector('input[name="conflict_types"]').closest('fieldset'), !!form.querySelector('input[name="conflict_types"]:checked'));
       need(form.querySelector('input[name="handling"]').closest('fieldset'), !!form.querySelector('input[name="handling"]:checked'));
     }
     form.querySelectorAll('.coi-confirm input').forEach(function (f) { need(f.closest('label'), f.checked); });
@@ -163,8 +180,10 @@
       nothing: kind() === 'standing' && nothing.checked,
       publish: kind() === 'standing' && document.getElementById('coiPublish').checked,
       interests: [],
-      decision: kind() === 'specific' ? v('decision') : '',
-      conflict: kind() === 'specific' ? v('conflict') : '',
+      person: kind() === 'report' ? v('person') : '',
+      decision: kind() !== 'standing' ? v('decision') : '',
+      conflict_types: kind() !== 'standing' ? Array.prototype.map.call(form.querySelectorAll('input[name="conflict_types"]:checked'), function (b) { return b.value; }) : [],
+      conflict: kind() !== 'standing' ? v('conflict') : '',
       handling: kind() === 'specific' ? ((form.querySelector('input[name="handling"]:checked') || {}).value || '') : '',
       accurate: form.elements.accurate.checked, privacy: form.elements.privacy.checked,
       captcha: widget !== null && window.turnstile ? window.turnstile.getResponse(widget) || '' : ''
@@ -199,7 +218,7 @@
         if (!result || !result.ok) throw new Error(result && result.error || 'The declaration could not be sent.');
         var done = el('div', 'coi-done');
         done.setAttribute('tabindex', '-1');
-        done.appendChild(el('h3', null, 'Declaration received'));
+        done.appendChild(el('h3', null, payload.kind === 'report' ? 'Report received' : 'Declaration received'));
         done.appendChild(el('p', null, result.message || 'Thank you. Your declaration has been recorded.'));
         if (result.reference) done.appendChild(el('p', 'coi-done__ref', 'Reference: ' + result.reference + '. A copy has been emailed to you.'));
         form.replaceWith(done);
