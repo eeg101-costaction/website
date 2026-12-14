@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 609,
+  "member_count": 610,
   "site_count": 342,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 65,
-      "member_count": 123
+      "member_count": 124
     },
     {
       "name": "United Kingdom",
@@ -3431,9 +3431,19 @@
           "email": "enesefe [at] hitit [dot] edu [dot] tr",
           "homepage": "https://www.researchgate.net/profile/Enes-Efe/research",
           "orcid": "0000-0002-6136-6140"
+        },
+        {
+          "name": "Saliha Kevser Kavuncu",
+          "affiliation": "Hitit University",
+          "working_groups": [
+            "WG2"
+          ],
+          "email": "skevserkavuncu [at] hitit [dot] edu [dot] tr",
+          "homepage": "https://orcid.org/0000-0002-4123-9646; https://www.researchgate.net/profile/Saliha-Kavuncu/publications",
+          "orcid": "0000-0002-4123-9646"
         }
       ],
-      "member_count": 1,
+      "member_count": 2,
       "working_groups": [
         "WG2"
       ]
