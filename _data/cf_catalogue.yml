@@ -3,10 +3,10 @@
 # The EEG101 Community Framework resource catalogue, read from the public
 # Zotero group 5794905 at authoring time. Re-run the script to refresh.
 
-generated: "2026-12-14"
+generated: "2026-12-16"
 zotero_group: "5794905"
 zotero_url: "https://www.zotero.org/groups/5794905/library"
-item_count: 354
+item_count: 358
 
 sections:
   - slug: "educational"
@@ -18,7 +18,7 @@ sections:
     title: "Validity and Research integrity"
     anchor: "cf-validity"
     part: 1
-    count: 117
+    count: 120
   - slug: "publishing"
     title: "Publishing"
     anchor: "cf-validity"
@@ -33,7 +33,7 @@ sections:
     title: "Responsibility"
     anchor: "cf-responsibility"
     part: 3
-    count: 125
+    count: 126
   - slug: "societal"
     title: "Societal and technological responsibility"
     anchor: "cf-responsibility"
@@ -42,11 +42,11 @@ sections:
 
 types:
   - name: "Journal Article"
-    count: 210
+    count: 211
   - name: "Webpage"
-    count: 82
+    count: 83
   - name: "Preprint"
-    count: 21
+    count: 23
   - name: "Blog Post"
     count: 11
   - name: "Book"
@@ -70,16 +70,16 @@ types:
 
 languages:
   - name: "English"
-    count: 232
+    count: 235
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 116
+    count: 117
 
 families:
   - slug: "bibliographic"
     label: "Bibliographic"
-    count: 251
+    count: 254
   - slug: "multimedia"
     label: "Multimedia"
     count: 4
@@ -88,7 +88,7 @@ families:
     count: 6
   - slug: "webpage"
     label: "Web page"
-    count: 93
+    count: 94
 
 items:
   - id: "RSIXFCMH"
@@ -423,6 +423,28 @@ items:
     section_titles: ["Democratization"]
     parts: [2]
     tags: []
+  - id: "938BSVP5"
+    title: "How much water and electricity does AI use?"
+    type: "webpage"
+    type_label: "Webpage"
+    family: "webpage"
+    family_label: "Web page"
+    creators: ""
+    year: "2026"
+    added: "2026-12-15T09:01:37Z"
+    modified: "2026-12-15T09:01:37Z"
+    language: "English"
+    publication: "OpenAI"
+    url: "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    extra_url: ""
+    doi: ""
+    abstract: "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/938BSVP5"
+    sections: ["responsibility"]
+    section_titles: ["Responsibility"]
+    parts: [3]
+    tags: []
   - id: "P254MB4L"
     title: "Inclusive electroencephalography practices for Black and Muslim participation in a White non-Muslim-majority country: A co-produced tutorial"
     type: "journalArticle"
@@ -669,6 +691,31 @@ items:
     tags:
       - "Epilepsy"
       - "Health services"
+  - id: "C3K5MXAY"
+    title: "Quantifying Neurophysiological Interpretations of Decoding Models for EEG-Based Brain-Computer Interfaces"
+    type: "preprint"
+    type_label: "Preprint"
+    family: "bibliographic"
+    family_label: "Bibliographic"
+    creators: "Param Rajpura, Yogesh Kumar Meena"
+    year: "2026"
+    added: "2026-12-15T08:45:31Z"
+    modified: "2026-12-15T08:45:31Z"
+    language: "Unknown"
+    publication: "arXiv"
+    url: "http://arxiv.org/abs/2612.12559"
+    extra_url: ""
+    doi: "10.48550/arXiv.2612.12559"
+    abstract: "Attribution maps are widely used to verify whether deep-learning EEG decoders rely on expected brain regions, but this verification remains visual. Visual comparison cannot distinguish whether a decoder uses the intended physiological mechanism, an adjacent signal, or structure in the data and architecture. This study makes the verification quantitative and falsifiable. We propose the Neurophysiological Interpretability Framework for EEG-Decoders (NIFE), which quantifies whether an EEG decoder relies on a neurophysiological prior, a brain region with a frequency band or time window stated in advance. NIFE checks that recordings carry class information in that brain region, scores the decoder's attribution there against the raw input, an untrained network and a signal-matched reference, and tests whether the decoder's accuracy depends on the brain region. We evaluate NIFE on deep learning architectures (EEGNet, ATCNet, and EEG-Conformer) across three BCI paradigms: SSVEP, P300, and motor imagery (MI). The SSVEP prior held on every test. A P300 prior whose brain region is known to be misspecified failed both the attribution and dependence tests for every decoder. An MI prior misspecified in sign was flagged before training. On SSVEP, the decoder whose attribution was most concentrated on the expected brain region depended on that region least specifically. Neurophysiological grounding cannot be established from accuracy or attribution alone. Validating or comparing decoders requires attribution and dependence tests together, against references from the data and the architecture. NIFE quantifies physiological grounding, which can inform the transparency expected of EEG-based medical devices."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/C3K5MXAY"
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    parts: [1]
+    tags:
+      - "Computer Science - Emerging Technologies"
+      - "Computer Science - Human-Computer Interaction"
+      - "Computer Science - Machine Learning"
   - id: "MIPUNPH4"
     title: "Rethinking laboratory sustainability"
     type: "journalArticle"
@@ -695,6 +742,28 @@ items:
       - "lab culture"
       - "sustainability"
       - "sustainable science"
+  - id: "PH6GLK5L"
+    title: "Studyflow: an executable visual notation for designing, running, and reporting experimental studies"
+    type: "preprint"
+    type_label: "Preprint"
+    family: "bibliographic"
+    family_label: "Bibliographic"
+    creators: "Morteza Ansarinia, Hoorieh Afkari Roshan, Pedro Cardoso-Leite"
+    year: "2026"
+    added: "2026-12-15T08:48:26Z"
+    modified: "2026-12-15T08:48:26Z"
+    language: "English"
+    publication: "bioRxiv"
+    url: "https://www.biorxiv.org/content/10.64898/2026.12.08.772174v1"
+    extra_url: ""
+    doi: "10.64898/2026.12.08.772174"
+    abstract: "Experimental studies in cognitive sciences are hard to replicate, verify, and understand. One cause of these difficulties is that a study's processes are scattered across protocols, code, data, and figures that are neither machine-readable nor mutually consistent. To bring these processes together, we present *Studyflow*. It is a visual notation that describes an entire study, in the vocabulary of experimental design, as one diagram humans can understand and computers can execute. Built on BPMN, an established process-modeling standard, the diagram is at once the study's protocol, runnable implementation, data model, analysis plan, provenance record, and publication figure. The documents a study requires, such as the participant flow and checklists, are generated from the Studyflow diagram, ensuring consistency across documents by design. Studyflow tracks every change to a study and records what happened and when. A study can be validated and simulated before data collection, rerun from the same file, and compared with its registered version to expose any deviation. We demonstrate Studyflow on a complete study with artificial agents and release open source tools to create, validate, and run diagrams. Studyflow thus lays the foundation for a new generation of research tools that make studies transparent, verifiable, and replicable for human and AI stakeholders alike."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/PH6GLK5L"
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    parts: [1]
+    tags: []
   - id: "5S2KASVF"
     title: "Ten Simple Rules for Running a ReproducibiliTea Journal Club"
     type: "preprint"
@@ -2600,6 +2669,31 @@ items:
     section_titles: ["Validity and Research integrity"]
     parts: [1]
     tags: []
+  - id: "3RNR6YZ6"
+    title: "An empirical comparison of deep learning explainability approaches for EEG using simulated ground truth"
+    type: "journalArticle"
+    type_label: "Journal Article"
+    family: "bibliographic"
+    family_label: "Bibliographic"
+    creators: "Akshay Sujatha Ravindran, Jose Contreras-Vidal"
+    year: "2023"
+    added: "2026-12-15T08:42:55Z"
+    modified: "2026-12-15T08:42:55Z"
+    language: "English"
+    publication: "Scientific Reports"
+    url: "https://www.nature.com/articles/s41598-023-43871-8"
+    extra_url: ""
+    doi: "10.1038/s41598-023-43871-8"
+    abstract: "Recent advancements in machine learning and deep learning (DL) based neural decoders have significantly improved decoding capabilities using scalp electroencephalography (EEG). However, the interpretability of DL models remains an under-explored area. In this study, we compared multiple model explanation methods to identify the most suitable method for EEG and understand when some of these approaches might fail. A simulation framework was developed to evaluate the robustness and sensitivity of twelve back-propagation-based visualization methods by comparing to ground truth features. Multiple methods tested here showed reliability issues after randomizing either model weights or labels: e.g., the saliency approach, which is the most used visualization technique in EEG, was not class or model-specific. We found that DeepLift was consistently accurate as well as robust to detect the three key attributes tested here (temporal, spatial, and spectral precision). Overall, this study provides a review of model explanation methods for DL-based neural decoders and recommendations to understand when some of these methods fail and what they can capture in EEG."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/3RNR6YZ6"
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    parts: [1]
+    tags:
+      - "Electroencephalography – EEG"
+      - "Machine learning"
+      - "Neural decoding"
   - id: "8JGMVIHY"
     title: "biaswatchneuro"
     type: "webpage"

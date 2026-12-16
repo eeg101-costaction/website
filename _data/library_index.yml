@@ -5,10 +5,10 @@
 # lists the Library page filters by. Edit library.yml for curated entries,
 # or the Zotero group for Framework entries, then re-run the script.
 
-generated: "2026-12-14"
-total: 366
+generated: "2026-12-16"
+total: 370
 curated_count: 12
-framework_count: 354
+framework_count: 358
 
 collections:
   - slug: "eeg101"
@@ -16,7 +16,7 @@ collections:
     count: 12
   - slug: "framework"
     name: "Community Framework"
-    count: 354
+    count: 358
 
 sections:
   - slug: "educational"
@@ -24,7 +24,7 @@ sections:
     count: 18
   - slug: "validity"
     name: "Validity and Research integrity"
-    count: 117
+    count: 120
   - slug: "publishing"
     name: "Publishing"
     count: 25
@@ -33,18 +33,18 @@ sections:
     count: 95
   - slug: "responsibility"
     name: "Responsibility"
-    count: 125
+    count: 126
   - slug: "societal"
     name: "Societal and technological responsibility"
     count: 2
 
 types:
   - name: "Journal Article"
-    count: 222
+    count: 223
   - name: "Webpage"
-    count: 82
+    count: 83
   - name: "Preprint"
-    count: 21
+    count: 23
   - name: "Blog Post"
     count: 11
   - name: "Book"
@@ -68,11 +68,11 @@ types:
 
 languages:
   - name: "English"
-    count: 244
+    count: 247
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 116
+    count: 117
 
 items:
   - id: "skoric-2026-cmpb"
@@ -454,6 +454,117 @@ items:
       - "Global neuroscience"
       - "History"
       - "Open Science"
+  - id: "938BSVP5"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "How much water and electricity does AI use?"
+    authors: ""
+    year: "2026"
+    venue: "OpenAI"
+    added: "2026-12-15T09:01:37Z"
+    modified: "2026-12-15T09:01:37Z"
+    type_label: "Webpage"
+    language: "English"
+    image: ""
+    placeholder: "/assets/images/library/webpage.svg"
+    url: "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+    doi: ""
+    abstract: "New research estimates the energy, water and emissions used to answer ChatGPT and Codex queries. Explore the findings, methodology and limits."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/938BSVP5"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["responsibility"]
+    section_titles: ["Responsibility"]
+    tags: []
+  - id: "PH6GLK5L"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "Studyflow: an executable visual notation for designing, running, and reporting experimental studies"
+    authors: "Morteza Ansarinia, Hoorieh Afkari Roshan, Pedro Cardoso-Leite"
+    year: "2026"
+    venue: "bioRxiv"
+    added: "2026-12-15T08:48:26Z"
+    modified: "2026-12-15T08:48:26Z"
+    type_label: "Preprint"
+    language: "English"
+    image: ""
+    placeholder: "/assets/images/library/preprint.svg"
+    url: "https://www.biorxiv.org/content/10.64898/2026.12.08.772174v1"
+    doi: "10.64898/2026.12.08.772174"
+    abstract: "Experimental studies in cognitive sciences are hard to replicate, verify, and understand. One cause of these difficulties is that a study's processes are scattered across protocols, code, data, and figures that are neither machine-readable nor mutually consistent. To bring these processes together, we present *Studyflow*. It is a visual notation that describes an entire study, in the vocabulary of experimental design, as one diagram humans can understand and computers can execute. Built on BPMN, an established process-modeling standard, the diagram is at once the study's protocol, runnable implementation, data model, analysis plan, provenance record, and publication figure. The documents a study requires, such as the participant flow and checklists, are generated from the Studyflow diagram, ensuring consistency across documents by design. Studyflow tracks every change to a study and records what happened and when. A study can be validated and simulated before data collection, rerun from the same file, and compared with its registered version to expose any deviation. We demonstrate Studyflow on a complete study with artificial agents and release open source tools to create, validate, and run diagrams. Studyflow thus lays the foundation for a new generation of research tools that make studies transparent, verifiable, and replicable for human and AI stakeholders alike."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/PH6GLK5L"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    tags: []
+  - id: "C3K5MXAY"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "Quantifying Neurophysiological Interpretations of Decoding Models for EEG-Based Brain-Computer Interfaces"
+    authors: "Param Rajpura, Yogesh Kumar Meena"
+    year: "2026"
+    venue: "arXiv"
+    added: "2026-12-15T08:45:31Z"
+    modified: "2026-12-15T08:45:31Z"
+    type_label: "Preprint"
+    language: "Not specified"
+    image: ""
+    placeholder: "/assets/images/library/preprint.svg"
+    url: "http://arxiv.org/abs/2612.12559"
+    doi: "10.48550/arXiv.2612.12559"
+    abstract: "Attribution maps are widely used to verify whether deep-learning EEG decoders rely on expected brain regions, but this verification remains visual. Visual comparison cannot distinguish whether a decoder uses the intended physiological mechanism, an adjacent signal, or structure in the data and architecture. This study makes the verification quantitative and falsifiable. We propose the Neurophysiological Interpretability Framework for EEG-Decoders (NIFE), which quantifies whether an EEG decoder relies on a neurophysiological prior, a brain region with a frequency band or time window stated in advance. NIFE checks that recordings carry class information in that brain region, scores the decoder's attribution there against the raw input, an untrained network and a signal-matched reference, and tests whether the decoder's accuracy depends on the brain region. We evaluate NIFE on deep learning architectures (EEGNet, ATCNet, and EEG-Conformer) across three BCI paradigms: SSVEP, P300, and motor imagery (MI). The SSVEP prior held on every test. A P300 prior whose brain region is known to be misspecified failed both the attribution and dependence tests for every decoder. An MI prior misspecified in sign was flagged before training. On SSVEP, the decoder whose attribution was most concentrated on the expected brain region depended on that region least specifically. Neurophysiological grounding cannot be established from accuracy or attribution alone. Validating or comparing decoders requires attribution and dependence tests together, against references from the data and the architecture. NIFE quantifies physiological grounding, which can inform the transparency expected of EEG-based medical devices."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/C3K5MXAY"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    tags: []
+  - id: "3RNR6YZ6"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "An empirical comparison of deep learning explainability approaches for EEG using simulated ground truth"
+    authors: "Akshay Sujatha Ravindran, Jose Contreras-Vidal"
+    year: "2023"
+    venue: "Scientific Reports"
+    added: "2026-12-15T08:42:55Z"
+    modified: "2026-12-15T08:42:55Z"
+    type_label: "Journal Article"
+    language: "English"
+    image: ""
+    placeholder: "/assets/images/library/article.svg"
+    url: "https://www.nature.com/articles/s41598-023-43871-8"
+    doi: "10.1038/s41598-023-43871-8"
+    abstract: "Recent advancements in machine learning and deep learning (DL) based neural decoders have significantly improved decoding capabilities using scalp electroencephalography (EEG). However, the interpretability of DL models remains an under-explored area. In this study, we compared multiple model explanation methods to identify the most suitable method for EEG and understand when some of these approaches might fail. A simulation framework was developed to evaluate the robustness and sensitivity of twelve back-propagation-based visualization methods by comparing to ground truth features. Multiple methods tested here showed reliability issues after randomizing either model weights or labels: e.g., the saliency approach, which is the most used visualization technique in EEG, was not class or model-specific. We found that DeepLift was consistently accurate as well as robust to detect the three key attributes tested here (temporal, spatial, and spectral precision). Overall, this study provides a review of model explanation methods for DL-based neural decoders and recommendations to understand when some of these methods fail and what they can capture in EEG."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/3RNR6YZ6"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    tags:
+      - "Electroencephalography – EEG"
+      - "Machine learning"
+      - "Neural decoding"
   - id: "MIPUNPH4"
     collection: "framework"
     collection_label: "Community Framework"
