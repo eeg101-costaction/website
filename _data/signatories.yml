@@ -6,8 +6,8 @@
 
 generated: "2026-12-16"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 222
-public_count: 178
+total: 224
+public_count: 180
 
 people:
   - name: "Enes Abanoz"
@@ -140,8 +140,12 @@ people:
     affiliation: "LPNC - CNRS UMR5105 - Université Grenoble Alpes"
   - name: "Inga Griskova-Bulanova"
     affiliation: "Vilnius Univerity"
+  - name: "Begum Kara Gulay"
+    affiliation: "Dokuz Eylul University"
   - name: "Dr Ankit Gupta"
     affiliation: "Independent Researcher"
+  - name: "Gréti Gáspár"
+    affiliation: "Pécsi Tudományegyetem"
   - name: "Jelle Habay"
     affiliation: "Vrije Universiteit Brussel"
   - name: "Neda Haghighi-Saber"
