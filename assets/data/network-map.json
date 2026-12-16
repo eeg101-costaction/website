@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 613,
+  "member_count": 614,
   "site_count": 343,
   "country_count": 59,
   "countries": [
@@ -282,7 +282,7 @@
     {
       "name": "Türkiye",
       "site_count": 66,
-      "member_count": 125
+      "member_count": 126
     },
     {
       "name": "United Kingdom",
@@ -4153,6 +4153,17 @@
       "location_confidence": "high",
       "members": [
         {
+          "name": "bahar nazlı",
+          "affiliation": "Kastamonu University",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "btastan [at] kastamonu [dot] edu [dot] tr",
+          "homepage": "https://www.researchgate.net/profile/Bahar-Nazli",
+          "orcid": "0000-0001-8841-8636"
+        },
+        {
           "name": "Merve Seher Gül",
           "affiliation": "Istanbul University",
           "working_groups": [
@@ -4175,7 +4186,7 @@
           "orcid": ""
         }
       ],
-      "member_count": 2,
+      "member_count": 3,
       "working_groups": [
         "WG1",
         "WG2"
@@ -11527,7 +11538,7 @@
       "members": [
         {
           "name": "Madia Marika Biasi",
-          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"\"\"",
+          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"",
           "working_groups": [
             "WG2"
           ],
