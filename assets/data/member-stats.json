@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T22:39:24+00:00",
-  "member_count": 610,
+  "generated_at": "2026-12-16T01:12:23+00:00",
+  "member_count": 616,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -15,15 +15,19 @@
       "bars": [
         {
           "label": "Male",
-          "count": 298
+          "count": 300
         },
         {
           "label": "Female",
-          "count": 304
+          "count": 305
         },
         {
           "label": "Prefer not to say",
           "count": 8
+        },
+        {
+          "label": "Not stated",
+          "count": 3
         }
       ]
     },
@@ -34,11 +38,11 @@
       "bars": [
         {
           "label": "ITC member",
-          "count": 257
+          "count": 258
         },
         {
           "label": "Non-ITC member",
-          "count": 353
+          "count": 358
         }
       ]
     },
@@ -53,7 +57,7 @@
         },
         {
           "label": "Standard member",
-          "count": 204
+          "count": 210
         }
       ]
     },
@@ -172,7 +176,7 @@
         },
         {
           "name": "Netherlands",
-          "count": 23
+          "count": 24
         },
         {
           "name": "North Macedonia",
@@ -220,7 +224,7 @@
         },
         {
           "name": "Türkiye",
-          "count": 124
+          "count": 125
         },
         {
           "name": "Ukraine",
