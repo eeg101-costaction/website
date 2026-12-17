@@ -4,9 +4,9 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-16"
+generated: "2026-12-17"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 224
+total: 225
 public_count: 180
 
 people:
