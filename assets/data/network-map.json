@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 614,
+  "member_count": 615,
   "site_count": 343,
   "country_count": 59,
   "countries": [
@@ -287,7 +287,7 @@
     {
       "name": "United Kingdom",
       "site_count": 22,
-      "member_count": 57
+      "member_count": 58
     },
     {
       "name": "United States",
@@ -9459,9 +9459,21 @@
           "email": "180006960 [at] dundee [dot] ac [dot] uk",
           "homepage": "https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AF9nlQvaotvDuVf4nQDcqkPisv00ISGfxfZHgS3hmRVmSjCOWuvwsgExVOax20Air1gqTkwLX4bn8JUth6lzhA&user=Sjrq1IYAAAAJ",
           "orcid": "0009-0001-4792-6156"
+        },
+        {
+          "name": "Sanna Fraser",
+          "affiliation": "University of Dundee",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "2440894 [at] dundee [dot] ac [dot] uk",
+          "homepage": "https://www.sinapse.ac.uk/people/sannajayne/; https://uk.linkedin.com/in/sanna-fraser; https://www.researchgate.net/profile/Sanna-Fraser-2?ev=hdr_xprf",
+          "orcid": "0009-0000-9906-0780"
         }
       ],
-      "member_count": 3,
+      "member_count": 4,
       "working_groups": [
         "WG1",
         "WG2",

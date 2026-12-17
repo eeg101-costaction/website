@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T15:59:36+00:00",
-  "member_count": 614,
+  "generated_at": "2026-12-17T11:41:35+00:00",
+  "member_count": 615,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -19,7 +19,7 @@
         },
         {
           "label": "Female",
-          "count": 306
+          "count": 307
         },
         {
           "label": "Prefer not to say",
@@ -38,7 +38,7 @@
         },
         {
           "label": "Non-ITC member",
-          "count": 355
+          "count": 356
         }
       ]
     },
@@ -49,7 +49,7 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 407
+          "count": 408
         },
         {
           "label": "Standard member",
@@ -228,7 +228,7 @@
         },
         {
           "name": "United Kingdom",
-          "count": 57
+          "count": 58
         }
       ],
       "bars": []
