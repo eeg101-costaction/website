@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-17T11:42:23+00:00",
+  "generated_at": "2026-12-18T11:20:10+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 17,
+  "pending_count": 18,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -206,6 +206,17 @@
       "email": "ma.mathiasandersen [at] gmail [dot] com",
       "homepage": "",
       "orcid": "0009-0003-2513-5251"
+    },
+    {
+      "name": "Pit Pichappan",
+      "affiliation": "Digital information research foundation",
+      "country": "India",
+      "working_groups": [
+        "WG1"
+      ],
+      "email": "pichappan [at] dirf [dot] org",
+      "homepage": "www.dirf.org/cv-pit",
+      "orcid": "0000-0002-8558-0563"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T11:41:35+00:00",
-  "member_count": 615,
+  "generated_at": "2026-12-18T11:19:19+00:00",
+  "member_count": 618,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -15,7 +15,7 @@
       "bars": [
         {
           "label": "Male",
-          "count": 300
+          "count": 303
         },
         {
           "label": "Female",
@@ -38,7 +38,7 @@
         },
         {
           "label": "Non-ITC member",
-          "count": 356
+          "count": 359
         }
       ]
     },
@@ -49,11 +49,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 408
+          "count": 410
         },
         {
           "label": "Standard member",
-          "count": 207
+          "count": 208
         }
       ]
     },
@@ -80,7 +80,7 @@
         },
         {
           "name": "Belgium",
-          "count": 7
+          "count": 6
         },
         {
           "name": "Bosnia and Herzegovina",
@@ -228,7 +228,7 @@
         },
         {
           "name": "United Kingdom",
-          "count": 58
+          "count": 59
         }
       ],
       "bars": []
