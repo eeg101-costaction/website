@@ -4,16 +4,20 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-17"
+generated: "2026-12-18"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 225
-public_count: 180
+total: 234
+public_count: 187
 
 people:
   - name: "Enes Abanoz"
     affiliation: "Ondokuz Mayıs University"
   - name: "Veysel Alcan"
     affiliation: "Tarsus University, Department of Electrical and Electronics Engineering"
+  - name: "ABDUSSALAAM ALIMI"
+    affiliation: "The NeuroSphere/ University of Ibadan"
+  - name: "ABDUSSALAAM ALIMI"
+    affiliation: "The NeuroSphere"
   - name: "LINA MAHMOUD SALEH ALQAM"
     affiliation: "Bogazici University"
   - name: "Fatih Altindis"
@@ -34,10 +38,14 @@ people:
     affiliation: "University of Western Ontario"
   - name: "Mahnaz Arvaneh"
     affiliation: "University of Sheffield"
+  - name: "Ahmed Awan"
+    affiliation: "King Abdulaziz University"
   - name: "Claudio Babiloni"
     affiliation: "Department of Physiology and Pharmacology \"V. Erspamer\""
   - name: "Fernando Barbosa"
     affiliation: "University of Porto, Laboratory of Neuropsychophysiology"
+  - name: "Ulvi Baspinar"
+    affiliation: "Marmara University Technology Faculty Electrical-Electronics Engineering"
   - name: "Alina Maria Basu"
     affiliation: "Alexandru Ioan Cuza University"
   - name: "Christopher Benwell"
@@ -118,6 +126,8 @@ people:
     affiliation: "Faculty of Medicine, Univ Coimbra, Coimbra, Portugal"
   - name: "Fernando Ferreira-Santos"
     affiliation: "University of Porto"
+  - name: "Carina Forster"
+    affiliation: "QIMR Berghofer"
   - name: "Zigmunds Freibergs"
     affiliation: "University of Tartu, Institute of Psychology"
   - name: "LAURIE GALVAN"
@@ -196,6 +206,8 @@ people:
     affiliation: "Laboratory for Neurocognition and Applied Cognition, Faculty of Philosophy, University of Belgrade, Serbia"
   - name: "Gautam Kumar"
     affiliation: "San Jose State University"
+  - name: "Simon Ladouce"
+    affiliation: "University of Cambridge"
   - name: "Gianvito Lagravinese"
     affiliation: "Laboratory of Neuropsychology, Istituti Clinici Scientifici Maugeri IRCCS, Bari Institute, 70124 Bari, Italy"
   - name: "Angela Lombardi"
@@ -258,6 +270,8 @@ people:
     affiliation: "University of Bergen"
   - name: "Blake Phillips"
     affiliation: "Mental Health Brand Founder"
+  - name: "Pit Pichappan"
+    affiliation: "Digital Information Research Foundation"
   - name: "Mehmet Melih PINARBASI"
     affiliation: "Hacettepe University"
   - name: "Daghan Piskin"
