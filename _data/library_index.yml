@@ -5,10 +5,10 @@
 # lists the Library page filters by. Edit library.yml for curated entries,
 # or the Zotero group for Framework entries, then re-run the script.
 
-generated: "2026-12-18"
-total: 370
+generated: "2026-12-19"
+total: 371
 curated_count: 12
-framework_count: 358
+framework_count: 359
 
 collections:
   - slug: "eeg101"
@@ -16,7 +16,7 @@ collections:
     count: 12
   - slug: "framework"
     name: "Community Framework"
-    count: 358
+    count: 359
 
 sections:
   - slug: "educational"
@@ -24,7 +24,7 @@ sections:
     count: 18
   - slug: "validity"
     name: "Validity and Research integrity"
-    count: 120
+    count: 121
   - slug: "publishing"
     name: "Publishing"
     count: 25
@@ -58,7 +58,7 @@ types:
   - name: "Conference Paper"
     count: 4
   - name: "Report"
-    count: 3
+    count: 4
   - name: "Standard"
     count: 1
   - name: "Document"
@@ -72,7 +72,7 @@ languages:
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 117
+    count: 118
 
 items:
   - id: "skoric-2026-cmpb"
@@ -454,6 +454,33 @@ items:
       - "Global neuroscience"
       - "History"
       - "Open Science"
+  - id: "UBKZ53NB"
+    collection: "framework"
+    collection_label: "Community Framework"
+    title: "Joint Declaration of Data Citation Principles"
+    authors: "Data Citation Synthesis Group, Maryann Martone"
+    year: "2014"
+    venue: ""
+    added: "2026-12-18T16:17:44Z"
+    modified: "2026-12-18T16:17:44Z"
+    type_label: "Report"
+    language: "Not specified"
+    image: ""
+    placeholder: "/assets/images/library/document.svg"
+    url: "https://www.force11.org/group/joint-declaration-data-citation-principles-final"
+    doi: "10.25490/A97F-EGYK"
+    abstract: "Sound, reproducible scholarship rests upon a foundation of robust, accessible data. For this to be so in practice as well as theory, data must be accorded due importance in the practice of scholarship and in the enduring scholarly record. In other words, data should be considered legitimate, citable products of research. Data citation, like the citation of other evidence and sources, is good research practice and is part of the scholarly ecosystem supporting data reuse. In support of this assertion, and to encourage good practice, we offer a set of guiding principles for data within scholarly literature, another dataset, or any other research object."
+    oa_url: ""
+    oa_label: ""
+    source_url: "https://www.zotero.org/groups/5794905/items/UBKZ53NB"
+    source_label: "Zotero record"
+    access_version: ""
+    pdf: ""
+    theme: ""
+    featured: false
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    tags: []
   - id: "938BSVP5"
     collection: "framework"
     collection_label: "Community Framework"

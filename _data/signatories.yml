@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-18"
+generated: "2026-12-19"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 234
-public_count: 187
+total: 239
+public_count: 191
 
 people:
   - name: "Enes Abanoz"
@@ -42,6 +42,8 @@ people:
     affiliation: "King Abdulaziz University"
   - name: "Claudio Babiloni"
     affiliation: "Department of Physiology and Pharmacology \"V. Erspamer\""
+  - name: "Brendon Ren Jie Ban"
+    affiliation: "Universiti Malaya, Malaysia"
   - name: "Fernando Barbosa"
     affiliation: "University of Porto, Laboratory of Neuropsychophysiology"
   - name: "Ulvi Baspinar"
@@ -156,6 +158,8 @@ people:
     affiliation: "Independent Researcher"
   - name: "Gréti Gáspár"
     affiliation: "Pécsi Tudományegyetem"
+  - name: "Fatma Güneş"
+    affiliation: "Yüksek İhtisas University – Electroneurophysiology Program (Graduate)"
   - name: "Jelle Habay"
     affiliation: "Vrije Universiteit Brussel"
   - name: "Neda Haghighi-Saber"
@@ -338,6 +342,8 @@ people:
     affiliation: "Institute of Clinical Neuroscience and Medical Psychology, Heinrich Heine University Düsseldorf"
   - name: "Anastasiia Tsei"
     affiliation: "Alanus University"
+  - name: "Sevgi Koyuncu Tunç"
+    affiliation: "Çankaya University"
   - name: "Gamze Turun"
     affiliation: "Research Asisstant"
   - name: "Beyza Ustun-Elayan"
@@ -374,6 +380,8 @@ people:
     affiliation: "Bogazici University"
   - name: "Melek Öyküm Yalçın"
     affiliation: "Institute of Medical Psychology and Cooperative Brain Imaging Center at Goethe University Frankfurt, Germany"
+  - name: "Seyma Yol"
+    affiliation: "Marmara University"
   - name: "Denisa Adina Zamfira"
     affiliation: "University of Turin Medical School"
   - name: "Massimiliano Zanin"

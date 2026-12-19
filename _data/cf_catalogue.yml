@@ -3,10 +3,10 @@
 # The EEG101 Community Framework resource catalogue, read from the public
 # Zotero group 5794905 at authoring time. Re-run the script to refresh.
 
-generated: "2026-12-18"
+generated: "2026-12-19"
 zotero_group: "5794905"
 zotero_url: "https://www.zotero.org/groups/5794905/library"
-item_count: 358
+item_count: 359
 
 sections:
   - slug: "educational"
@@ -18,7 +18,7 @@ sections:
     title: "Validity and Research integrity"
     anchor: "cf-validity"
     part: 1
-    count: 120
+    count: 121
   - slug: "publishing"
     title: "Publishing"
     anchor: "cf-validity"
@@ -60,7 +60,7 @@ types:
   - name: "Conference Paper"
     count: 4
   - name: "Report"
-    count: 3
+    count: 4
   - name: "Standard"
     count: 1
   - name: "Document"
@@ -74,12 +74,12 @@ languages:
   - name: "French"
     count: 6
   - name: "Not specified"
-    count: 117
+    count: 118
 
 families:
   - slug: "bibliographic"
     label: "Bibliographic"
-    count: 254
+    count: 255
   - slug: "multimedia"
     label: "Multimedia"
     count: 4
@@ -6181,6 +6181,28 @@ items:
     tags:
       - "Medical / Diagnostic Imaging / General"
       - "Psychology / Neuropsychology"
+  - id: "UBKZ53NB"
+    title: "Joint Declaration of Data Citation Principles"
+    type: "report"
+    type_label: "Report"
+    family: "bibliographic"
+    family_label: "Bibliographic"
+    creators: "Data Citation Synthesis Group, Maryann Martone"
+    year: "2014"
+    added: "2026-12-18T16:17:44Z"
+    modified: "2026-12-18T16:17:44Z"
+    language: "Unknown"
+    publication: ""
+    url: "https://www.force11.org/group/joint-declaration-data-citation-principles-final"
+    extra_url: ""
+    doi: "10.25490/A97F-EGYK"
+    abstract: "Sound, reproducible scholarship rests upon a foundation of robust, accessible data. For this to be so in practice as well as theory, data must be accorded due importance in the practice of scholarship and in the enduring scholarly record. In other words, data should be considered legitimate, citable products of research. Data citation, like the citation of other evidence and sources, is good research practice and is part of the scholarly ecosystem supporting data reuse. In support of this assertion, and to encourage good practice, we offer a set of guiding principles for data within scholarly literature, another dataset, or any other research object."
+    video_id: ""
+    zotero_url: "https://www.zotero.org/groups/5794905/items/UBKZ53NB"
+    sections: ["validity"]
+    section_titles: ["Validity and Research integrity"]
+    parts: [1]
+    tags: []
   - id: "GJ5JUDE5"
     title: "On the interpretation of weight vectors of linear models in multivariate neuroimaging"
     type: "journalArticle"
