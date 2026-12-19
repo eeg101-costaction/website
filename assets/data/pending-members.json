@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:20:10+00:00",
+  "generated_at": "2026-12-19T10:48:02+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
   "pending_count": 18,
   "members": [
@@ -28,7 +28,7 @@
     },
     {
       "name": "Dejan Karadaglic",
-      "affiliation": "Fondacija za promovisanje nauke \"PRONA\"",
+      "affiliation": "Fondacija za promovisanje nauke \"PRONA\"\"\"",
       "country": "Montenegro",
       "working_groups": [
         "WG1",
