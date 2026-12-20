@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T10:47:15+00:00",
-  "member_count": 621,
+  "generated_at": "2026-12-20T10:50:53+00:00",
+  "member_count": 620,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -15,19 +15,15 @@
       "bars": [
         {
           "label": "Male",
-          "count": 303
+          "count": 304
         },
         {
           "label": "Female",
-          "count": 307
+          "count": 308
         },
         {
           "label": "Prefer not to say",
           "count": 8
-        },
-        {
-          "label": "Not stated",
-          "count": 3
         }
       ]
     },
@@ -38,11 +34,11 @@
       "bars": [
         {
           "label": "ITC member",
-          "count": 259
+          "count": 260
         },
         {
           "label": "Non-ITC member",
-          "count": 362
+          "count": 360
         }
       ]
     },
@@ -53,11 +49,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 410
+          "count": 412
         },
         {
           "label": "Standard member",
-          "count": 211
+          "count": 208
         }
       ]
     },
@@ -116,7 +112,7 @@
         },
         {
           "name": "Finland",
-          "count": 1
+          "count": 2
         },
         {
           "name": "France",
@@ -224,7 +220,7 @@
         },
         {
           "name": "Türkiye",
-          "count": 126
+          "count": 127
         },
         {
           "name": "Ukraine",
