@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-19"
+generated: "2026-12-20"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 239
-public_count: 191
+total: 241
+public_count: 193
 
 people:
   - name: "Enes Abanoz"
@@ -40,6 +40,8 @@ people:
     affiliation: "University of Sheffield"
   - name: "Ahmed Awan"
     affiliation: "King Abdulaziz University"
+  - name: "Motahareh Azimi"
+    affiliation: "Gilan University"
   - name: "Claudio Babiloni"
     affiliation: "Department of Physiology and Pharmacology \"V. Erspamer\""
   - name: "Brendon Ren Jie Ban"
@@ -234,6 +236,8 @@ people:
     affiliation: "Université Libre de Bruxelles"
   - name: "Christian Mista"
     affiliation: "Institute for Research and Development on Bioengineering and Bioinformatics (IBB), CONICET-UNER"
+  - name: "Sadiq Mobeen"
+    affiliation: "University of Jyväskylä"
   - name: "Vasile Vlad Moca"
     affiliation: "Transylvanian Institue of Neuroscience"
   - name: "Georgina Mohan"
