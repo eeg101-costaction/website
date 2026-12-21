@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-20"
+generated: "2026-12-21"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 241
-public_count: 193
+total: 242
+public_count: 194
 
 people:
   - name: "Enes Abanoz"
@@ -258,6 +258,8 @@ people:
     affiliation: "University of Leeds"
   - name: "Eraraya Morenzo Muten"
     affiliation: "Ludwig-Maximilians-Universität"
+  - name: "Tooba Nafees"
+    affiliation: "https://www.linkedin.com/in/tuba-nafees/"
   - name: "Trinh Nguyen"
     affiliation: "Heidelberg University"
   - name: "Guiomar Niso"
