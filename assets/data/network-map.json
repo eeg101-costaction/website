@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 620,
+  "member_count": 623,
   "site_count": 345,
   "country_count": 60,
   "countries": [
@@ -32,7 +32,7 @@
     {
       "name": "Belgium",
       "site_count": 3,
-      "member_count": 6
+      "member_count": 7
     },
     {
       "name": "Bosnia and Herzegovina",
@@ -287,7 +287,7 @@
     {
       "name": "Türkiye",
       "site_count": 66,
-      "member_count": 127
+      "member_count": 129
     },
     {
       "name": "United Kingdom",
@@ -3114,6 +3114,16 @@
           "orcid": "0000-0002-4490-0946"
         },
         {
+          "name": "Deniz Yalçın",
+          "affiliation": "Fırat  Üniversitesi",
+          "working_groups": [
+            "WG2"
+          ],
+          "email": "denizzylcnn8 [at] gmail [dot] com",
+          "homepage": "https://linkedin.com/in/denizzyalcin; https://github.com/denizzylcn; https://www.webofscience.com/wos/author/record/RVB-8246-2026",
+          "orcid": "0009-0000-8494-4399"
+        },
+        {
           "name": "Müjgan Ertarğin",
           "affiliation": "Firat University",
           "working_groups": [
@@ -3136,7 +3146,7 @@
           "orcid": ""
         }
       ],
-      "member_count": 3,
+      "member_count": 4,
       "working_groups": [
         "WG1",
         "WG2",
@@ -3272,6 +3282,16 @@
           "orcid": "0000-0002-9803-0122"
         },
         {
+          "name": "Evelyne Fraats",
+          "affiliation": "Ghent University",
+          "working_groups": [
+            "WG2"
+          ],
+          "email": "evelyne.fraats [at] ugent [dot] be",
+          "homepage": "",
+          "orcid": ""
+        },
+        {
           "name": "Gilles Pourtois",
           "affiliation": "Ghent University",
           "working_groups": [
@@ -3284,7 +3304,7 @@
           "orcid": "0000-0002-5109-2801"
         }
       ],
-      "member_count": 2,
+      "member_count": 3,
       "working_groups": [
         "WG1",
         "WG2",
@@ -12331,6 +12351,17 @@
           "orcid": "0009-0008-8746-9851"
         },
         {
+          "name": "Halil ibrahim Coşar",
+          "affiliation": "Yozgat Bozok University",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "halil.cosar [at] yobu [dot] edu [dot] tr",
+          "homepage": "",
+          "orcid": "0000-0001-8064-2385"
+        },
+        {
           "name": "Tuğba DERE",
           "affiliation": "Yozgat Bozok University",
           "working_groups": [
@@ -12343,7 +12374,7 @@
           "orcid": ""
         }
       ],
-      "member_count": 3,
+      "member_count": 4,
       "working_groups": [
         "WG1",
         "WG2",
