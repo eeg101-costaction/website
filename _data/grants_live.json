@@ -1,0 +1,25 @@
+{
+  "open": true,
+  "schemes": [
+    "dissemination_conference",
+    "itc_conference",
+    "stsm",
+    "vmg",
+    "yri_conference"
+  ],
+  "calls": [
+    {
+      "id": "main",
+      "name": "EEG101 Grant Period 2 call R1",
+      "schemes": [
+        "stsm",
+        "vmg",
+        "itc_conference",
+        "yri_conference",
+        "dissemination_conference"
+      ],
+      "deadlineText": "16 July 2027, 17:00 Brussels time",
+      "periodEndText": "30 August 2027"
+    }
+  ]
+}

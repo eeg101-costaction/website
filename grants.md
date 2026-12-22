@@ -29,13 +29,31 @@ EEG101 offers several COST grant schemes to support research collaboration, trai
 ## Grant schemes
 
 {% for grant in site.data.grants.schemes %}
+{%- comment -%}
+  The status comes from _data/grants_live.json (the grants platform's live call
+  status, saved by .github/workflows/grants-status-sync.yml) when it exists, so
+  the page is built right; _data/grants.yml is the fallback. The script at the
+  end of the page still checks the platform after loading.
+{%- endcomment -%}
+{%- assign gid = grant.id | replace: '-', '_' -%}
+{%- assign live = site.data.grants_live -%}
+{%- assign gcalls = "" | split: "" -%}
+{%- if live -%}
+  {%- for c in live.calls -%}{%- if c.schemes contains gid -%}{%- assign gcalls = gcalls | push: c -%}{%- endif -%}{%- endfor -%}
+  {%- if live.open and live.schemes contains gid -%}{%- assign gstatus = "open" -%}
+  {%- elsif grant.status == "open" -%}{%- assign gstatus = "closed" -%}
+  {%- else -%}{%- assign gstatus = grant.status -%}{%- endif -%}
+{%- else -%}
+  {%- assign gstatus = grant.status -%}
+{%- endif -%}
+{%- assign live_open = false -%}{%- if live and gstatus == "open" -%}{%- assign live_open = true -%}{%- endif -%}
 <section class="grant-detail" id="{{ grant.id }}">
 <div class="grant-detail__header">
 <span class="grant-detail__icon" aria-hidden="true">{{ grant.icon }}</span>
 <div>
 <h2 class="grant-detail__title">{{ grant.title }}</h2>
 <span class="grant-detail__value">{{ grant.value }}</span>
-<span class="grant-status grant-status--{{ grant.status }}" data-grant-status>{% if grant.status == "open" %}● Open now{% elsif grant.status == "upcoming" %}◌ Coming soon{% else %}✕ Closed{% endif %}</span>
+<span class="grant-status grant-status--{{ gstatus }}" data-grant-status>{% if gstatus == "open" %}● Open now{% elsif gstatus == "upcoming" %}◌ Coming soon{% else %}✕ Closed{% endif %}</span>
 </div>
 </div>
 
@@ -57,11 +75,15 @@ EEG101 offers several COST grant schemes to support research collaboration, trai
 {% if grant.itc_track %}✓ ITC-based researchers {% endif %}
 {% if grant.industry_track %}✓ Industry-involved projects {% endif %}
 
-{% if grant.deadline and grant.deadline != "" %}
+{% if live_open and gcalls.size == 1 %}
+**Deadline:** <span data-grant-deadline>{{ gcalls[0].deadlineText | default: "Open" }}. Activities must end by {{ gcalls[0].periodEndText }}.</span>
+{% elsif live_open and gcalls.size > 1 %}
+**Deadline:** <span data-grant-deadline>{% for c in gcalls %}{{ c.name }}: {% if c.deadlineText != "" %}closes {{ c.deadlineText }}{% else %}open{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}.</span>
+{% elsif grant.deadline and grant.deadline != "" %}
 **Deadline:** <span data-grant-deadline>{{ grant.deadline }}</span>
 {% endif %}
 
-{% if grant.notes and grant.notes != "" %}
+{% if grant.notes and grant.notes != "" and live_open == false %}
 <div data-grant-notes markdown="1">
 
 **Notes:** {{ grant.notes }}
@@ -73,9 +95,9 @@ EEG101 offers several COST grant schemes to support research collaboration, trai
 </div>
 
 <div class="grant-detail__actions" data-grant-actions>
-{% if grant.status == "open" and site.data.site.grants_application_endpoint and site.data.site.grants_application_endpoint != "" %}
-<a href="{{ '/grants/apply/' | relative_url }}?scheme={{ grant.id | replace: '-', '_' }}" class="btn btn-primary">Apply now</a>
-{% elsif grant.status == "open" and grant.application_url != "" %}
+{% if gstatus == "open" and site.data.site.grants_application_endpoint and site.data.site.grants_application_endpoint != "" %}
+<a href="{{ '/grants/apply/' | relative_url }}?scheme={{ gid }}{% if gcalls.size == 1 %}&call={{ gcalls[0].id | url_encode }}{% endif %}" class="btn btn-primary">Apply now</a>
+{% elsif gstatus == "open" and grant.application_url != "" %}
 <a href="{{ grant.application_url }}" class="btn btn-primary" target="_blank" rel="noopener">Apply on e-COST ↗</a>
 {% endif %}
 {% if grant.guidance_url and grant.guidance_url != "" %}
