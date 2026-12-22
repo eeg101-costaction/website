@@ -382,6 +382,60 @@ function publicStatus() {
   };
 }
 
+/* ------------------------------------------------------------------ website status */
+
+// The website's Grants page is built with the call status saved by the
+// "Sync grant call status" GitHub workflow. When the status changes here (a
+// call saved, opened, closed or deleted in the portal, a deadline passing, or
+// an edit to the Calls tab, which the 10-minute trigger catches), this starts
+// that workflow so the page is rebuilt within a few minutes. Needs the
+// GITHUB_DISPATCH_TOKEN script property: a fine-grained GitHub token for
+// eeg101-costaction/website with only "Actions: Read and write". Without it,
+// nothing happens and the workflow's own half-hourly run catches up.
+const WEBSITE_REPO = 'eeg101-costaction/website';
+const WEBSITE_WORKFLOW = 'grants-status-sync.yml';
+
+// The same fields, in the same order, that scripts/write_grants_live.py keeps.
+function websiteStatusKey() {
+  const live = publicStatus();
+  return JSON.stringify({
+    open: live.open,
+    schemes: live.schemes.slice().sort(),
+    calls: live.calls.map(c => ({ id: c.id, name: c.name, schemes: c.schemes, deadlineText: c.deadlineText, periodEndText: c.periodEndText }))
+      .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+  });
+}
+
+function notifyWebsite() {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const token = props.getProperty('GITHUB_DISPATCH_TOKEN');
+    if (!token) return false;
+    const now = websiteStatusKey();
+    if (props.getProperty('WEBSITE_STATUS') === now) return false;
+    const reply = UrlFetchApp.fetch(`https://api.github.com/repos/${WEBSITE_REPO}/actions/workflows/${WEBSITE_WORKFLOW}/dispatches`, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      payload: JSON.stringify({ ref: 'main' })
+    });
+    const code = reply.getResponseCode();
+    if (code !== 204) { console.warn(`Website update not started (GitHub answered ${code}): ${String(reply.getContentText()).slice(0, 300)}`); return false; }
+    props.setProperty('WEBSITE_STATUS', now);
+    return true;
+  } catch (e) {
+    // Never let the website update break the portal; the workflow's own run catches up.
+    console.warn('Website update not started: ' + (e && e.message));
+    return false;
+  }
+}
+
+// Run from the editor after adding GITHUB_DISPATCH_TOKEN: starts the website
+// update once, whatever the status, and logs what GitHub said.
+function testWebsiteUpdate() {
+  PropertiesService.getScriptProperties().deleteProperty('WEBSITE_STATUS');
+  console.log(notifyWebsite() ? 'Started. See https://github.com/eeg101-costaction/website/actions/workflows/grants-status-sync.yml' : 'Not started: see the warning above, or add GITHUB_DISPATCH_TOKEN in Project Settings > Script properties.');
+}
+
 function schemeSummaries() {
   const out = {};
   Object.keys(SCHEMES).forEach(id => { const s = SCHEMES[id]; out[id] = { title: s.title, short: s.short, max: s.max }; });
@@ -1053,9 +1107,10 @@ function setUpGrants() {
   const blank = book.getSheetByName('Sheet1');
   if (blank && book.getSheets().length > 1) book.deleteSheet(blank);
 
-  ScriptApp.getProjectTriggers().filter(t => ['cleanStaging', 'sendDailyDigest'].indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.getProjectTriggers().filter(t => ['cleanStaging', 'sendDailyDigest', 'notifyWebsite'].indexOf(t.getHandlerFunction()) >= 0).forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('cleanStaging').timeBased().everyDays(1).create();
   ScriptApp.newTrigger('sendDailyDigest').timeBased().everyDays(1).atHour(8).inTimezone(GRANTS.timezone).create();
+  ScriptApp.newTrigger('notifyWebsite').timeBased().everyMinutes(10).create();
   console.log('Spreadsheet: ' + book.getUrl());
   console.log('Folder: ' + rootFolder().getUrl());
 }
@@ -1510,6 +1565,7 @@ function saveCall(key, input) {
   } finally {
     lock.releaseLock();
   }
+  notifyWebsite();
   const out = listCalls(key);
   out.saved = id;
   return out;
@@ -1522,6 +1578,7 @@ function deleteCall(key, id) {
   if (!call) throw new Error('That call no longer exists.');
   if (rowsAsObjects(tab('Applications')).some(r => String(r['Call']) === call.id)) throw new Error('This call has applications, so it cannot be deleted. Close it instead, or, if they are only tests, delete each application first (open it, then "Delete this application" at the bottom).');
   tab('Calls').deleteRow(call.row);
+  notifyWebsite();
   return listCalls(key);
 }
 

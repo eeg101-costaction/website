@@ -342,6 +342,46 @@ applications that are not going ahead get the decision *Withdrawn* instead,
 which keeps the record but leaves them out of the Reports. **For all calls**, at the bottom of the Calls page, sets the money
 available per scheme.
 
+## The Grants page's call status
+
+www.eeg101.eu/grants/ is built with the live call status, so it shows "Open now",
+the deadline and an Apply button from the moment it loads. The pieces:
+
+- **`.github/workflows/grants-status-sync.yml`** asks this web app for its status
+  (`?view=status`) and saves it to `_data/grants_live.json`
+  (via `scripts/write_grants_live.py`). It commits and redeploys the site only when
+  the status has changed. It runs every 30 minutes, and when this script starts it.
+- **This script starts it** (`notifyWebsite` in `Code.gs`) straight after a call is
+  saved, opened, closed or deleted in the portal. A 10-minute trigger also catches
+  deadlines passing and edits made directly in the Calls tab. It sends nothing
+  unless the status has changed. The page is updated about three minutes later.
+- **The page itself** still checks this web app after loading, so it corrects
+  itself even before the site is rebuilt.
+
+To let the script start the workflow, it needs a GitHub token:
+
+1. On GitHub, signed in as an owner of eeg101-costaction, open **Settings →
+   Developer settings → Personal access tokens → Fine-grained tokens → Generate
+   new token**.
+2. Name it *EEG101 grants status*, set **Resource owner** to
+   *eeg101-costaction*, choose the longest expiry offered, and under **Repository
+   access** pick **Only select repositories → website**.
+3. Under **Permissions → Repository permissions**, set **Actions** to
+   **Read and write**. Leave everything else as it is (Metadata stays read-only).
+   Generate it and copy it. If the organisation requires approval for tokens,
+   approve it under the organisation's **Settings → Personal access tokens →
+   Pending requests**.
+4. In the grants Apps Script, **Project Settings → Script properties**, add
+   `GITHUB_DISPATCH_TOKEN` with the token as its value.
+5. Run **setUpGrants** once, to add the 10-minute trigger, then run
+   **testWebsiteUpdate**. Its log should say "Started". Check the run at
+   github.com/eeg101-costaction/website/actions/workflows/grants-status-sync.yml.
+
+The token can only start workflows in this one repository; it cannot change code
+or content. When it expires, the script stops starting the workflow (the log shows
+GitHub answering 401) and the half-hourly run carries on: make a new token and
+replace the script property.
+
 ## Spam protection
 
 Always on, with nothing to set up:

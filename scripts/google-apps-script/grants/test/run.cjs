@@ -79,9 +79,9 @@ test('set-up creates the tabs, defaults and a staging clean-up trigger, closed b
   const book = g.state.sheets[g.state.props.GRANTS_SHEET_ID];
   same(book.tabs.map(t => t.name), ['Applications', 'Reviews', 'Reviewers', 'Calls', 'Settings']);
   assert.strictEqual(g.applyConfig('').open, false);
-  same(g.state.triggers.map(t => [t.getHandlerFunction(), t.hour]), [['cleanStaging', undefined], ['sendDailyDigest', 8]]);
+  same(g.state.triggers.map(t => [t.getHandlerFunction(), t.hour]), [['cleanStaging', undefined], ['sendDailyDigest', 8], ['notifyWebsite', undefined]]);
   g.setUpGrants(); // running again adds nothing twice
-  assert.strictEqual(g.state.triggers.length, 2);
+  assert.strictEqual(g.state.triggers.length, 3);
   assert.strictEqual(g.tab('Calls').rows.length, 2, 'one first call, made once');
   assert.strictEqual(g.tab('Reviewers').rows.length, 2);
 });
@@ -746,6 +746,43 @@ test('the application page is built with its settings and can be framed', () => 
   assert.strictEqual(boot.preselect, 'vmg');
   assert.strictEqual(boot.calls[0].periodEnd, '2027-09-30');
   assert.ok(!/<\/script>/.test(page.getContent().match(/const CONFIG = (.*);\n/)[1]));
+});
+
+test('the website is told when the call status changes, and only then', () => {
+  const g = ready();
+  const keys = reviewers(g, [['chair@example.org', 'Chair', 'chair']]);
+  const chair = keys['chair@example.org'];
+  const gh = () => (g.state.fetches || []).filter(f => /api\.github\.com/.test(f.url));
+  assert.ok(g.state.triggers.some(t => t.getHandlerFunction() === 'notifyWebsite' && t.minutes === 10), 'a 10-minute trigger is installed');
+
+  // No token: nothing is sent, and saving a call still works.
+  const main = g.listCalls(chair).calls[0];
+  g.saveCall(chair, Object.assign({}, main, { open: false }));
+  assert.strictEqual(gh().length, 0);
+
+  g.state.props.GITHUB_DISPATCH_TOKEN = 'ghp_test';
+  assert.strictEqual(g.notifyWebsite(), true);
+  assert.strictEqual(gh().length, 1);
+  assert.match(gh()[0].url, /repos\/eeg101-costaction\/website\/actions\/workflows\/grants-status-sync\.yml\/dispatches$/);
+  assert.strictEqual(gh()[0].opts.headers.Authorization, 'Bearer ghp_test');
+  same(JSON.parse(gh()[0].opts.payload), { ref: 'main' });
+
+  // Unchanged: the trigger sends nothing.
+  assert.strictEqual(g.notifyWebsite(), false); assert.strictEqual(gh().length, 1);
+  // Opening the call in the portal sends one.
+  g.saveCall(chair, Object.assign({}, main, { open: true }));
+  assert.strictEqual(gh().length, 2);
+  // GitHub refusing or unreachable never breaks the portal, and is retried next time.
+  g.state.githubCode = 401;
+  g.saveCall(chair, Object.assign({}, main, { open: false }));
+  assert.strictEqual(gh().length, 3);
+  g.state.githubCode = 204; g.state.githubDown = true;
+  assert.strictEqual(g.notifyWebsite(), false);
+  g.state.githubDown = false;
+  assert.strictEqual(g.notifyWebsite(), true); assert.strictEqual(gh().length, 5);
+  // The key matches what the GitHub workflow saves.
+  const key = JSON.parse(g.websiteStatusKey());
+  same(Object.keys(key), ['open', 'schemes', 'calls']);
 });
 
 console.log(`\n${passed} passed`);

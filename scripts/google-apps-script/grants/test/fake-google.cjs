@@ -107,14 +107,14 @@ function makeGoogle(opts = {}) {
     console: { log() {}, warn() {} }, state,
     SpreadsheetApp: { create: n => new Book(n), openById: id => { const b = state.sheets[id]; if (!b) throw new Error('no sheet'); return b; } },
     DriveApp: { createFolder: n => new Folder(n, null), getFolderById: id => state.folders[id], getFileById: id => { const f = state.files[id]; if (!f) throw new Error('No item with the given ID could be found.'); return f; } },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => state.props[k] ?? null, setProperty: (k, v) => { state.props[k] = String(v); } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => state.props[k] ?? null, setProperty: (k, v) => { state.props[k] = String(v); }, deleteProperty: k => { delete state.props[k]; } }) },
     ContentService: { MimeType: { JSON: 'application/json' }, createTextOutput: t => { const o = { text: t, setMimeType(m) { o.mime = m; return o; }, getContent: () => t }; return o; } },
     CacheService: { getScriptCache: () => ({ get: k => (state.cache || (state.cache = {}))[k] ?? null, put: (k, v) => { (state.cache || (state.cache = {}))[k] = String(v); } }) },
-    UrlFetchApp: { fetch: (url, opts) => { state.fetches = (state.fetches || []).concat([{ url, opts }]); return { getContentText: () => JSON.stringify({ success: opts.payload.response === 'good-token' }) }; } },
+    UrlFetchApp: { fetch: (url, opts) => { state.fetches = (state.fetches || []).concat([{ url, opts }]); if (/api\.github\.com/.test(url)) { if (state.githubDown) throw new Error('network'); return { getResponseCode: () => state.githubCode || 204, getContentText: () => '' }; } return { getContentText: () => JSON.stringify({ success: opts.payload.response === 'good-token' }) }; } },
     LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     MailApp: { sendEmail: o => state.mail.push(o), getRemainingDailyQuota: () => 100 },
     Session: { getActiveUser: () => ({ getEmail: () => state.activeUser }), getEffectiveUser: () => ({ getEmail: () => state.effectiveUser }) },
-    ScriptApp: { getService: () => ({ getUrl: () => state.serviceUrl || '' }), getProjectTriggers: () => state.triggers, deleteTrigger(t) { state.triggers = state.triggers.filter(x => x !== t); }, newTrigger: h => { const t = { getHandlerFunction: () => h }; const b = { timeBased: () => b, everyDays: () => b, atHour: n => { t.hour = n; return b; }, inTimezone: () => b, create: () => { state.triggers.push(t); return t; } }; return b; } },
+    ScriptApp: { getService: () => ({ getUrl: () => state.serviceUrl || '' }), getProjectTriggers: () => state.triggers, deleteTrigger(t) { state.triggers = state.triggers.filter(x => x !== t); }, newTrigger: h => { const t = { getHandlerFunction: () => h }; const b = { timeBased: () => b, everyDays: () => b, everyMinutes: n => { t.minutes = n; return b; }, atHour: n => { t.hour = n; return b; }, inTimezone: () => b, create: () => { state.triggers.push(t); return t; } }; return b; } },
     Utilities, HtmlService,
   };
   // Fix "now" for Date() inside the script, so "today" is predictable.
