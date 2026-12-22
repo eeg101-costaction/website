@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-21"
+generated: "2026-12-22"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 242
-public_count: 194
+total: 246
+public_count: 196
 
 people:
   - name: "Enes Abanoz"
@@ -54,6 +54,8 @@ people:
     affiliation: "Alexandru Ioan Cuza University"
   - name: "Christopher Benwell"
     affiliation: "University of Dundee"
+  - name: "Bruno Berberian"
+    affiliation: "ONERA"
   - name: "Hicran Besikci"
     affiliation: "Unıversity of Coimbra - ICNAS, CIBIT"
   - name: "esra kınacı biber"
@@ -132,6 +134,8 @@ people:
     affiliation: "University of Porto"
   - name: "Carina Forster"
     affiliation: "QIMR Berghofer"
+  - name: "Evelyne Fraats"
+    affiliation: "Ghent University"
   - name: "Zigmunds Freibergs"
     affiliation: "University of Tartu, Institute of Psychology"
   - name: "LAURIE GALVAN"
