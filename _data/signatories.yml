@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-22"
+generated: "2026-12-23"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 246
-public_count: 196
+total: 248
+public_count: 198
 
 people:
   - name: "Enes Abanoz"
@@ -180,10 +180,14 @@ people:
     affiliation: "Health Sciences Unıversity Medical Pharmacology Department"
   - name: "Claudia Iacob"
     affiliation: "University of Bucharest"
+  - name: "Veronica Henao Isaza"
+    affiliation: "Sapienza Università di Roma"
   - name: "Ljiljana Jeličić"
     affiliation: "Cognitive Neuroscience Department, Research and Development Institute “Life Activities Advancement Institute"
   - name: "Vojislav Jovanović"
     affiliation: "Laboratory for Neurocognition and Applied Cognition, Faculty of Philosophy, University of Belgrade"
+  - name: "Vedant Kabra"
+    affiliation: "Birla Institute of Technology and Science, Pilani (BITS Pilani)"
   - name: "Maria Kambongi"
     affiliation: "Global Brain Health Institute"
   - name: "Gagandeep Kaur"
