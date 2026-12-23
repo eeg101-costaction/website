@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T12:44:04+00:00",
+  "generated_at": "2026-12-23T12:20:47+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 18,
+  "pending_count": 19,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -28,7 +28,7 @@
     },
     {
       "name": "Dejan Karadaglic",
-      "affiliation": "Fondacija za promovisanje nauke \"PRONA\"",
+      "affiliation": "Fondacija za promovisanje nauke \"PRONA\"\"\"",
       "country": "Montenegro",
       "working_groups": [
         "WG1",
@@ -217,6 +217,18 @@
       "email": "pichappan [at] dirf [dot] org",
       "homepage": "www.dirf.org/cv-pit",
       "orcid": "0000-0002-8558-0563"
+    },
+    {
+      "name": "Vedant Kabra",
+      "affiliation": "Birla Institute Of Technology & Science Society-bits",
+      "country": "India",
+      "working_groups": [
+        "WG1",
+        "WG2"
+      ],
+      "email": "f20230816 [at] pilani [dot] bits-pilani [dot] ac [dot] in",
+      "homepage": "",
+      "orcid": ""
     }
   ]
 }

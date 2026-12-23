@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 623,
+  "member_count": 625,
   "site_count": 345,
   "country_count": 60,
   "countries": [
@@ -287,7 +287,7 @@
     {
       "name": "Türkiye",
       "site_count": 66,
-      "member_count": 129
+      "member_count": 130
     },
     {
       "name": "United Kingdom",
@@ -3124,6 +3124,18 @@
           "orcid": "0009-0000-8494-4399"
         },
         {
+          "name": "Furkan YAGLI",
+          "affiliation": "Firat University",
+          "working_groups": [
+            "WG1",
+            "WG2",
+            "WG3"
+          ],
+          "email": "261588003 [at] firat [dot] edu [dot] tr",
+          "homepage": "https://www.linkedin.com/in/furkan-ya%C4%9Fl%C4%B1; https://github.com/FurkanYagli",
+          "orcid": "0009-0001-5504-1569"
+        },
+        {
           "name": "Müjgan Ertarğin",
           "affiliation": "Firat University",
           "working_groups": [
@@ -3146,7 +3158,7 @@
           "orcid": ""
         }
       ],
-      "member_count": 4,
+      "member_count": 5,
       "working_groups": [
         "WG1",
         "WG2",
@@ -3289,7 +3301,7 @@
           ],
           "email": "evelyne.fraats [at] ugent [dot] be",
           "homepage": "",
-          "orcid": ""
+          "orcid": "0009-0003-7161-8705"
         },
         {
           "name": "Gilles Pourtois",
@@ -11651,7 +11663,7 @@
       "members": [
         {
           "name": "Madia Marika Biasi",
-          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"",
+          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"\"\"",
           "working_groups": [
             "WG2"
           ],
