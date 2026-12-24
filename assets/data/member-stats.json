@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T12:19:54+00:00",
-  "member_count": 628,
+  "generated_at": "2026-12-24T12:28:06+00:00",
+  "member_count": 626,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -15,7 +15,7 @@
       "bars": [
         {
           "label": "Male",
-          "count": 307
+          "count": 308
         },
         {
           "label": "Female",
@@ -24,10 +24,6 @@
         {
           "label": "Prefer not to say",
           "count": 8
-        },
-        {
-          "label": "Not stated",
-          "count": 3
         }
       ]
     },
@@ -42,7 +38,7 @@
         },
         {
           "label": "Non-ITC member",
-          "count": 365
+          "count": 363
         }
       ]
     },
@@ -53,11 +49,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 417
+          "count": 418
         },
         {
           "label": "Standard member",
-          "count": 211
+          "count": 208
         }
       ]
     },
@@ -116,7 +112,7 @@
         },
         {
           "name": "Finland",
-          "count": 2
+          "count": 3
         },
         {
           "name": "France",

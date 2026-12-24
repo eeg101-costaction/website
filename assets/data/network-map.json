@@ -1,6 +1,6 @@
 {
   "generated_from": "CA24148-WG-members.xlsx",
-  "member_count": 625,
+  "member_count": 626,
   "site_count": 345,
   "country_count": 60,
   "countries": [
@@ -97,7 +97,7 @@
     {
       "name": "Finland",
       "site_count": 1,
-      "member_count": 2
+      "member_count": 3
     },
     {
       "name": "France",
@@ -10108,6 +10108,17 @@
           "orcid": "0000-0003-0130-7752"
         },
         {
+          "name": "Praghajieeth Raajhen Santhana Gopalan",
+          "affiliation": "University of Jyväskylä",
+          "working_groups": [
+            "WG1",
+            "WG2"
+          ],
+          "email": "Praghajieeth.santhana [at] jyu [dot] fi",
+          "homepage": "https://praajhen.github.io/",
+          "orcid": "0000-0003-4244-485X"
+        },
+        {
           "name": "Sadiq Mobeen",
           "affiliation": "University of Jyväskylä",
           "working_groups": [
@@ -10120,7 +10131,7 @@
           "orcid": "0000-0001-5890-9557"
         }
       ],
-      "member_count": 2,
+      "member_count": 3,
       "working_groups": [
         "WG1",
         "WG2",
@@ -11663,7 +11674,7 @@
       "members": [
         {
           "name": "Madia Marika Biasi",
-          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"\"\"",
+          "affiliation": "Università degli Studi della Campania \"Luigi Vanvitelli\"",
           "working_groups": [
             "WG2"
           ],
