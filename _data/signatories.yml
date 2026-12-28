@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-27"
+generated: "2026-12-28"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 250
-public_count: 200
+total: 252
+public_count: 202
 
 people:
   - name: "Enes Abanoz"
@@ -264,6 +264,8 @@ people:
     affiliation: "Institut des Sciences Cognitives Marc Jeannerod"
   - name: "Daniel Morillo-Cuadrado"
     affiliation: "Universidad Nacional de Educación a Distancia (UNED)"
+  - name: "Eldar Mukhtarov"
+    affiliation: "Lodz University of Technology"
   - name: "NURAY BAYAR MULUK"
     affiliation: "KIRIKKALE UNIVERSITY"
   - name: "Faisal Mushtaq"
@@ -322,6 +324,8 @@ people:
     affiliation: "Tarsus University, Türkiye"
   - name: "Mehdi Senoussi"
     affiliation: "Laboratoire CLLE, Université Toulouse Jean Jaurès, CNRS"
+  - name: "Olena Severynovska"
+    affiliation: "Oles Honchar Dnipro National University"
   - name: "Diganta Sharma"
     affiliation: "Neurophysiology Technologist"
   - name: "Hemang Shrivastava"
