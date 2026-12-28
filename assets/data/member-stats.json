@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T11:49:14+00:00",
-  "member_count": 626,
+  "generated_at": "2026-12-28T14:17:35+00:00",
+  "member_count": 629,
   "columns_used": {
     "gender": "gender",
     "itc": "itc",
@@ -15,11 +15,11 @@
       "bars": [
         {
           "label": "Male",
-          "count": 308
+          "count": 310
         },
         {
           "label": "Female",
-          "count": 310
+          "count": 311
         },
         {
           "label": "Prefer not to say",
@@ -34,11 +34,11 @@
       "bars": [
         {
           "label": "ITC member",
-          "count": 263
+          "count": 265
         },
         {
           "label": "Non-ITC member",
-          "count": 363
+          "count": 364
         }
       ]
     },
@@ -49,11 +49,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 418
+          "count": 419
         },
         {
           "label": "Standard member",
-          "count": 208
+          "count": 210
         }
       ]
     },
@@ -63,7 +63,7 @@
       "title": "COST Full Member countries represented",
       "note": "Countries of members' institutions, out of the 41 COST Full Members. Members in COST's Cooperating Member (Israel), its Partner Member (South Africa), Near Neighbour Countries and the rest of the world are not counted here, but you can see them on the map above.",
       "unit": "COST Full Member countries",
-      "represented": 38,
+      "represented": 39,
       "total": 41,
       "countries": [
         {
@@ -116,7 +116,7 @@
         },
         {
           "name": "France",
-          "count": 36
+          "count": 37
         },
         {
           "name": "Georgia",
@@ -184,7 +184,7 @@
         },
         {
           "name": "Poland",
-          "count": 14
+          "count": 15
         },
         {
           "name": "Portugal",
@@ -224,7 +224,7 @@
         },
         {
           "name": "Ukraine",
-          "count": 0
+          "count": 1
         },
         {
           "name": "United Kingdom",
