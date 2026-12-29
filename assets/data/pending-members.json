@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T14:18:35+00:00",
+  "generated_at": "2026-12-29T13:33:14+00:00",
   "note": "These members are registered EEG101 members whose institution location could not be automatically resolved. They are shown in the member directory but do not appear on the map.",
-  "pending_count": 21,
+  "pending_count": 19,
   "members": [
     {
       "name": "Quynh Trinh Nguyen",
@@ -229,29 +229,6 @@
       "email": "f20230816 [at] pilani [dot] bits-pilani [dot] ac [dot] in",
       "homepage": "",
       "orcid": ""
-    },
-    {
-      "name": "Olena Severynovska",
-      "affiliation": "Oles Honchar Dnipro National University",
-      "country": "Ukraine",
-      "working_groups": [
-        "WG1",
-        "WG2"
-      ],
-      "email": "severynovska_o [at] 365 [dot] dnu [dot] edu [dot] ua",
-      "homepage": "https://www.researchgate.net/profile/Olena-Severynovska-2?ev=hdr_xprf",
-      "orcid": "0000-0002-0002-1237"
-    },
-    {
-      "name": "Eldar Mukhtarov",
-      "affiliation": "Lodz University of Technology",
-      "country": "Poland",
-      "working_groups": [
-        "WG2"
-      ],
-      "email": "mukhtaroveldar05 [at] gmail [dot] com",
-      "homepage": "",
-      "orcid": "0009-0009-4317-8347"
     }
   ]
 }
