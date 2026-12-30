@@ -4,10 +4,10 @@
 # ticked 'I'm happy for my name to be displayed publicly' appear here, and
 # only their name and affiliation are ever written to this file.
 
-generated: "2026-12-29"
+generated: "2026-12-30"
 source: "https://sign-cf.eeg101.eu/signatories/"
-total: 252
-public_count: 202
+total: 253
+public_count: 203
 
 people:
   - name: "Enes Abanoz"
@@ -402,6 +402,8 @@ people:
     affiliation: "Bogazici University"
   - name: "Melek Öyküm Yalçın"
     affiliation: "Institute of Medical Psychology and Cooperative Brain Imaging Center at Goethe University Frankfurt, Germany"
+  - name: "Aybüke YILMAZ"
+    affiliation: "Kartal Dr. Lütfi Kırdar City Hospital"
   - name: "Seyma Yol"
     affiliation: "Marmara University"
   - name: "Denisa Adina Zamfira"
