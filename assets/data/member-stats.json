@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:06:57+00:00",
+  "generated_at": "2027-01-01T13:40:33+00:00",
   "member_count": 629,
   "columns_used": {
     "gender": "gender",
@@ -49,11 +49,11 @@
       "bars": [
         {
           "label": "Young Researcher / Innovator",
-          "count": 419
+          "count": 399
         },
         {
           "label": "Standard member",
-          "count": 210
+          "count": 230
         }
       ]
     },
